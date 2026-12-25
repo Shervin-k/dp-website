@@ -1,0 +1,19 @@
+# Zugangsdaten und Schlüssel
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*
+
+# Lokale Einstellungen
+.claude/settings.local.json
+.DS_Store
+.vscode/
+
+# Abhängigkeiten und Build
+node_modules/
+dist/
+*.log
