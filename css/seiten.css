@@ -1,0 +1,29 @@
+/* Interview-Uebersicht, Impressum, Datenschutz */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#030820;color:#fff;font:600 16px/1.4 Archivo,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #ff0;outline-offset:3px}
+#nebel{position:fixed;inset:0;z-index:-1;width:100%;height:100%;background:radial-gradient(90% 60% at 100% 35%,#4a5cff66,transparent 70%),radial-gradient(80% 50% at 0 70%,#2f8dff66,transparent 70%),#030820}
+header,main{width:min(1200px,100% - 40px);margin:0 auto}
+header{padding:max(22px,3vh) 0 0}
+header a{display:inline-block}
+header img{display:block;width:clamp(170px,22vw,260px);height:auto}
+main{flex:1;padding-bottom:40px}
+h1{margin:clamp(28px,5vh,56px) 0 clamp(18px,3vh,32px);font-size:clamp(32px,6vw,68px);line-height:1;font-weight:900;font-stretch:125%}
+main p a{text-decoration:underline;text-underline-offset:3px}main p a:hover{color:#ff0}
+#kacheln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.kachel{position:relative;display:flex;flex-direction:column;min-height:250px;border-radius:26px;overflow:hidden;background:linear-gradient(155deg,#ffffff38,#8fb4ff14 32%,#0a1c6e66 70%,#b9a4ff33);box-shadow:inset 0 0 0 1.5px #bfeaff80,inset 0 16px 34px -18px #dff4ff99,0 14px 34px #02061a66;transition:box-shadow .2s}
+.kachel:hover,.kachel:focus-within{box-shadow:inset 0 0 0 3px #ff0,inset 0 16px 34px -18px #dff4ff99,0 14px 34px #02061a66}
+.kachel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-1}
+.kachel.foto{min-height:340px;background:linear-gradient(#050f5000 40%,#050f50e6 85%)}
+h2{flex:1;display:flex;align-items:center;margin:0;padding:22px 22px 0;font-size:clamp(28px,2.5vw,34px);line-height:1;font-weight:900;font-stretch:118%;text-shadow:0 2px 16px #04104acc}
+.foto h2{align-items:flex-end}
+h2 a::after{content:"";position:absolute;inset:0}
+h2 a:focus-visible{outline:0}
+.links{position:relative;display:flex;gap:22px;padding:8px 22px 12px;pointer-events:none}
+.links a{display:flex;align-items:center;min-height:44px;font-stretch:112%;pointer-events:auto}
+.links a:hover{color:#ff0}
+footer{display:flex;justify-content:center;gap:20px;font-size:13px;font-weight:500;color:#dce6ff}
+footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#ff0}
+@media(prefers-reduced-motion:reduce){.kachel{transition:none}}
