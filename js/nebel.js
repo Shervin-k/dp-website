@@ -14,7 +14,7 @@ if(g){
     const R=g.getUniformLocation(p,'R'),T=g.getUniformLocation(p,'T');
     let raf=0,letzte=0;
     const malen=t=>{raf=0;if(document.hidden)return;
-      if(t-letzte>30||ruhig.matches){letzte=t;g.uniform1f(T,ruhig.matches?6:t/1000+6);g.drawArrays(g.TRIANGLES,0,3)}
+      if(t-letzte>30||ruhig.matches){letzte=t;g.uniform1f(T,ruhig.matches?40:t/1000+40);g.drawArrays(g.TRIANGLES,0,3)}
       if(!ruhig.matches)start()};
     const start=()=>{if(!raf)raf=requestAnimationFrame(malen)};
     new ResizeObserver(()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;c.width=Math.round(w*.5);c.height=Math.round(h*.5);g.viewport(0,0,c.width,c.height);g.uniform2f(R,w,h);letzte=0;start()}).observe(c);

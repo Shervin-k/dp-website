@@ -1,37 +1,35 @@
-// Farbnebel im Hintergrund, gemeinsam genutzt von Startseite und Interview-Uebersicht
+// Hoehenlinien-Nebel in Galactic Blue, gemeinsam genutzt von Startseite und Unterseiten.
+// B = Kugeln (x, y von unten, Radius, Tempo): Jede Kugel ist ein Berg auf der Karte, Bewegung faerbt die Linien um.
 const LIB=`
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
 #define smoothstep ss
-vec3 film(float t){vec3 c=.5+.5*cos(6.2832*(t+vec3(.0,.28,.55)));return mix(vec3(.62,.80,1.),c,.62);}
-vec3 env(vec3 d){float y=d.y+.10*sin(d.x*3.);
- vec3 c=mix(vec3(.01,.03,.20),vec3(.08,.22,.95),smoothstep(-.95,-.04,y));
- c=mix(c,vec3(.72,.96,1.),smoothstep(-.03,.05,y));
- c=mix(c,vec3(.70,.62,1.),smoothstep(.06,.42,y));
- c=mix(c,vec3(.16,.26,.85),smoothstep(.45,.80,y));
- c+=vec3(1.)*smoothstep(.62,.70,y)*smoothstep(.92,.84,y)*smoothstep(.75,.6,abs(d.x+.15));
- return c;}`;
+`;
 const VQ='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const BG=LIB+`varying vec2 v;uniform vec2 R;uniform float T;uniform vec4 W;uniform vec3 M;
-void main(){float s=min(R.x,R.y)*.8+max(R.x,R.y)*.2;vec2 p=v*R/s;
- vec2 e=v*R-W.xy;float d=length(e);float ring=exp(-pow((d-W.z)/70.,2.))*W.w;p-=e/(d+1.)*ring*.10;
- vec2 q=p*.85+vec2(T*.018,-T*.012);
- vec2 w=vec2(n(q*1.3+T*.05),n(q*1.2+7.3-T*.04));
- float f=n(q*.9+w*1.7),g=n(q*1.7-w*1.5+11.);
- float a=f*.75+g*.25;
- // fliessende, weich geschichtete Baender
- float b=a*4.6+T*.03;float k=fract(b),id=floor(b);
- float fold=pow(k,1.8)*smoothstep(1.,.93,k);
- float y=v.y;
- float glow=smoothstep(.98,.50,y)*smoothstep(-.35,.35,y);
- vec3 c=mix(vec3(.012,.03,.16),vec3(.03,.10,.52),glow);
- float hue=n(q*1.25+20.+id*3.1);
- vec3 t=mix(vec3(.05,.30,1.),vec3(.25,.80,1.),smoothstep(.25,.55,hue));
- t=mix(t,vec3(.72,.55,1.),smoothstep(.58,.74,hue));t=mix(t,vec3(.45,1.,.82),smoothstep(.80,.92,hue));
- c+=t*fold*(.08+.78*glow);
- c+=vec3(.45,.75,.85)*pow(max(0.,k-.2)/.8,7.)*smoothstep(1.,.94,k)*.55*glow;
- c+=vec3(.55,.75,1.)*pow(max(0.,1.-abs(k-.93)*16.),2.)*.20*glow;
- vec2 m=(v-M.xy)*R/s;c+=vec3(.12,.24,.60)*exp(-dot(m,m)*7.)*M.z;
- c+=vec3(.45,.65,1.)*ring*.35;
+const BG=LIB+`varying vec2 v;uniform vec2 R;uniform float T;uniform vec4 W;uniform vec4 B[25];
+void main(){vec2 o=v*R;float s=min(R.x,R.y)*.75+max(R.x,R.y)*.25;
+ vec2 e=o-W.xy;float d=length(e);float ring=exp(-pow((d-W.z)/110.,2.))*W.w;
+ vec2 q=o/s;
+ vec2 w=vec2(n(q*1.5+T*.022),n(q*1.4+7.3-T*.018))-.5;
+ float hill=0.,heat=0.;
+ for(int i=0;i<25;i++){float r=B[i].z;if(r>0.){vec2 a=(o-B[i].xy)/r+w*1.9;float g=exp(-dot(a,a)*.42);hill+=g;heat+=g*B[i].w;}}
+ hill=hill/(1.+.22*hill);heat=min(heat,1.);
+ float f=n(q*vec2(1.1,1.5)+w*2.2+vec2(T*.012,-T*.008))*1.15+hill*.62+ring*.10+heat*.12;
+ // Wo leuchtet die Karte, wo bleibt sie fast schwarz
+ float zone=smoothstep(.26,.66,n(q*.95+w*1.1+vec2(3.7,T*.014)));
+ float on=(.20+zone*.74+heat*.75+ring*.35)*mix(1.,.26,smoothstep(.66,.86,v.y));
+ float k=fract(f*2.35-T*.010);
+ // Ein Band: dunkel, Indigo, Kobalt, Eisblau, Flieder, dunkel
+ float body=smoothstep(.10,.52,k)*smoothstep(1.,.70,k);
+ float core=smoothstep(.46,.62,k)*smoothstep(.76,.63,k);
+ float rim=smoothstep(.66,.78,k)*smoothstep(.96,.80,k);
+ float hue=clamp(n(q*1.1+31.)*.9+heat*.7,0.,1.);
+ vec3 c=mix(vec3(.010,.012,.050),vec3(.016,.026,.125),smoothstep(1.,.15,v.y));
+ c+=vec3(.012,.022,.11)*hill;
+ vec3 deep=mix(vec3(.05,.07,.62),vec3(.20,.07,.60),smoothstep(.35,.75,hue));
+ vec3 ice=mix(vec3(.30,.62,1.),vec3(.45,.95,.78),smoothstep(.62,.95,hue));
+ c+=deep*body*on*.85;
+ c=mix(c,ice,core*on*.62);
+ c+=vec3(.44,.30,.92)*rim*on*.55;
  gl_FragColor=vec4(c,1.);}`;

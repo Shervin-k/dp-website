@@ -1,7 +1,7 @@
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#030820;color:#fff;font:600 16px/1.3 Archivo,Arial,sans-serif;overflow:hidden}
+body{margin:0;background:#03040f;color:#fff;font:600 16px/1.3 Archivo,Arial,sans-serif;overflow:hidden}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid #ff0;outline-offset:3px}
 main{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -9,25 +9,33 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .ui{transition:opacity .5s}
 .intro .ui{opacity:0;pointer-events:none}
-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;z-index:3;font-stretch:112%}
-nav a{display:flex;align-items:center;min-height:44px;font-size:clamp(14px,1.9vh,18px)}
-nav a:hover{color:#ff0}
+/* Kanal-Leiste: ein Block, vier Felder, buendig mit dem Logo */
+nav{position:absolute;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);z-index:3;background:#070b2499;border:1px solid #8f9dff40;border-radius:8px;overflow:hidden}
+nav a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;font-size:15px;font-weight:650;font-stretch:112%;transition:background-color .25s,color .25s}
+nav a+a{border-left:1px solid #8f9dff40}
+nav svg{width:19px;height:19px;flex:none;fill:currentColor}
+nav a:hover,nav a:focus-visible{background:#ff0;color:#000}
+nav a:focus-visible{outline-offset:-3px;outline-color:#000}
+@media(max-width:560px){nav a{flex-direction:column;gap:5px;min-height:58px;font-size:12.5px;font-stretch:104%}}
+@media(max-height:560px){nav svg{display:none}nav a{min-height:44px;font-size:13px;font-stretch:100%}}
 #hits a{position:absolute;left:0;top:0;border-radius:50%;cursor:grab;touch-action:none;-webkit-user-drag:none;-webkit-touch-callout:none;z-index:2}
 #hits a span{display:none}
-.lite #hits a{display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px;background:radial-gradient(circle at 35% 25%,#fff9,#3f7dff66 30%,#0a1c6ecc 75%);box-shadow:inset 0 0 0 2px #bfeaff}
+.lite #hits a{display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px;background:#0a1036;box-shadow:inset 0 0 0 1px #8f9dff66}
+.lite #hits a:focus-visible{outline:3px solid #ff0}
 .lite #hits a:first-child{background:#ff0;color:#000}.lite #hits a span{display:block}
+#hits a:focus-visible{outline:0}
 #hits a.held{cursor:grabbing}
 .intro #hits{pointer-events:none}
-footer{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:20px;font-size:13px;font-weight:500;color:#dce6ff}
+footer{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:20px;font-size:13px;font-weight:500;color:#aeb8e6}
 footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#ff0}
 /* Einfache Version ohne WebGL */
-.einfach{display:flex;flex-direction:column;align-items:center;touch-action:auto;background:radial-gradient(90% 60% at 100% 35%,#4a5cff88,transparent 70%),radial-gradient(80% 50% at 0 70%,#2f8dff88,transparent 70%),radial-gradient(70% 45% at 75% 100%,#8f78ff66,transparent 70%),#030820}
+.einfach{display:flex;flex-direction:column;align-items:center;touch-action:auto;background:radial-gradient(70% 45% at 90% 45%,#2a1f8a88,transparent 70%),radial-gradient(70% 45% at 5% 75%,#1230a088,transparent 70%),#03040f}
 .einfach canvas{display:none}
 #flach{flex:none;aspect-ratio:564/119;margin-top:max(22px,4.5vh)}
-.einfach nav{position:static;transform:none;flex:none;margin-top:10px}
+.einfach nav{position:static;transform:none;flex:none;margin-top:16px}
 .einfach #hits{flex:1;min-height:0;align-self:stretch;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:center;align-content:safe center;align-items:center;gap:8px;padding:8px 12px}
-.einfach #hits a{position:relative;flex:none;display:grid;place-items:center;text-align:center;line-height:1;font-weight:900;font-stretch:125%;cursor:pointer;background:radial-gradient(circle at 32% 20%,#fffb 0 4%,#fff0 16%),radial-gradient(circle,#0b1c78cc 45%,#4f9dffcc 85%,#cfc2ff);background-size:cover;background-position:center;box-shadow:inset 0 0 0 2px #bfeaff}
-.einfach #hits a.foto span{position:absolute;bottom:13%;text-shadow:0 1px 8px #04104a}
+.einfach #hits a{position:relative;flex:none;display:grid;place-items:center;text-align:center;line-height:1;font-weight:800;font-stretch:125%;cursor:pointer;background:#0a1036;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #8f9dff66}
+.einfach #hits a.foto span{position:absolute;bottom:13%;text-shadow:0 1px 8px #020414}
 .einfach #hits a:first-child{background:#ff0;color:#000}
 .einfach #hits a span{display:block;max-width:86%}
 .einfach #hits a:hover,.einfach #hits a:focus-visible{box-shadow:inset 0 0 0 3px #ff0}
