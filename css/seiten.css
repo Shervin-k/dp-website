@@ -17,9 +17,8 @@ main p a{text-decoration:underline;text-underline-offset:3px}main p a:hover{colo
 .kachel{position:relative;display:flex;flex-direction:column;min-height:250px;border-radius:8px;overflow:hidden;background:#080c28cc;box-shadow:inset 0 0 0 1px #8f9dff40}
 .kachel::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 0 #ff0;transition:box-shadow .2s;pointer-events:none}
 .kachel:hover::after,.kachel:focus-within::after{box-shadow:inset 0 0 0 3px #ff0}
-.kachel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-1;filter:grayscale(.9) contrast(1.08) brightness(.92);transition:filter .3s}
-.kachel:hover img,.kachel:focus-within img{filter:none}
-.kachel.foto{min-height:340px;background:linear-gradient(#101a6626 30%,#020414f2 88%)}
+.kachel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-1}
+.kachel.foto{min-height:340px;background:linear-gradient(#02041400 38%,#020414f2 88%)}
 h2{flex:1;display:flex;align-items:center;margin:0;padding:22px 22px 0;font-size:clamp(28px,2.5vw,34px);line-height:1;font-weight:900;font-stretch:118%;text-shadow:0 2px 16px #020414}
 .foto h2{align-items:flex-end}
 h2 a::after{content:"";position:absolute;inset:0}
@@ -29,4 +28,4 @@ h2 a:focus-visible{outline:0}
 .links a:hover{color:#ff0}
 footer{display:flex;justify-content:center;gap:20px;font-size:13px;font-weight:500;color:#aeb8e6}
 footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#ff0}
-@media(prefers-reduced-motion:reduce){.kachel::after,.kachel img{transition:none}}
+@media(prefers-reduced-motion:reduce){.kachel::after{transition:none}}

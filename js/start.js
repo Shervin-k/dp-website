@@ -27,18 +27,25 @@ void main(){float in0=step(length(gl_FragCoord.xy-D.xy),D.z);
  m=mix(m,vec3(.80,.80,0.),in0);
  gl_FragColor=vec4(mix(m,face,step(.9,vO.z)),1.);}`;
 const VB=`varying vec2 p;uniform vec4 B;uniform vec2 R;void main(){p=position.xy;vec2 s=(B.xy+position.xy*B.z)/R*2.-1.;gl_Position=vec4(s.x,-s.y,0.,1.);}`;
-// Flache Portraets: kuehl entsaettigt, beim Beruehren in Farbe mit gelbem Ring
+// Flache Portraets in Originalfarben, beim Beruehren mit gelbem Ring
 const FB=LIB+`varying vec2 p;uniform vec4 B;uniform sampler2D Lb;uniform float T,A,Fl,O,Hv,Nm;
 void main(){float r=length(p),aa=fwidth(r);
  float sh=.42*smoothstep(1.24,.94,length(p-vec2(0.,.06)))*(1.-Fl)*O;
  vec4 l=texture2D(Lb,vec2(p.x,-p.y)*.5+.5);vec3 c;
  float ring=smoothstep(1.-3.2/B.z-aa,1.-3.2/B.z,r);
- if(A>.5){c=mix(vec3(1.,1.,0.),l.rgb,l.a*Nm);c=mix(c,vec3(1.),Hv*ring*(1.-Fl));}
- else{c=mix(vec3(.03,.045,.17),l.rgb,l.a);
-  float y=dot(c,vec3(.30,.59,.11));y=mix(y,y*y*(3.-2.*y),.55);
-  vec3 g=mix(vec3(.012,.018,.085),vec3(.42,.50,.80),smoothstep(0.,.62,y));g=mix(g,vec3(.95,.97,1.),smoothstep(.45,1.,y));
-  c=mix(mix(g,c,.14),c,Hv);c+=(h(gl_FragCoord.xy+fract(T)*61.)-.5)*.05*(1.-Hv);
-  c=mix(c,vec3(.62,.70,1.),.45*smoothstep(1.-1.3/B.z-aa,1.-1.3/B.z,r)*(1.-Hv));
+ if(A>.5){
+  // Gelbe Platte: feine, leicht wellige Rillen wie Hoehenlinien, die Mitte bleibt frei fuer die Schrift. Beim Beruehren kehrt sie sich um.
+  float an=atan(p.y,p.x)+T*.10;vec2 u=vec2(cos(an),sin(an));
+  float we=(n(u*1.25+vec2(4.,r*1.1+T*.05))-.5)*.20+(n(u*2.3+vec2(9.,-T*.04))-.5)*.05;
+  float f=(r+we*smoothstep(1.02,.80,r)*1.15)*13.,px=13.*aa;
+  float br=.075+.05*smoothstep(.7,1.,r),li=1.-smoothstep(br-px*.5,br+px*.5,abs(fract(f)-.5));
+  li*=step(9.,f)*smoothstep(.985,.965,r)*Nm;
+  vec3 Y=vec3(1.,1.,0.),K=vec3(.012,.014,.05);float inv=Hv*(1.-Fl);
+  vec3 grund=mix(Y,K,inv),tinte=mix(K,Y,inv);
+  c=mix(grund,tinte,li);c=mix(c,tinte,l.a*Nm);c=mix(c,Y,inv*ring);
+ }else{
+  c=mix(vec3(.03,.045,.17),l.rgb,l.a);
+  c=mix(c,vec3(.70,.72,1.),.40*smoothstep(1.-1.3/B.z-aa,1.-1.3/B.z,r)*(1.-Hv));
   c=mix(c,vec3(1.,1.,0.),Hv*ring);}
  float a=smoothstep(1.+aa*.5,1.-aa*.5,r)*O;
  float al=a+sh*(1.-a);gl_FragColor=vec4(mix(vec3(.004,.006,.03),c,a/max(al,.001)),al);}`;
@@ -94,7 +101,7 @@ function label(g){
       const v=x.createLinearGradient(0,250,0,430);v.addColorStop(0,'#02041400');v.addColorStop(1,'#020414f2');x.fillStyle=v;x.fillRect(0,0,S,S)}
     const w=img?[g.name]:g.name.split(' ').reduce((a,t)=>{if(t==='&')a[a.length-1]+=' &';else a.push(t);return a},[]);
     let f=img?74:112;const font=()=>x.font=`800 ${f}px Archivo, Arial, sans-serif`;if('fontStretch' in x)x.fontStretch='expanded';
-    font();while(Math.max(...w.map(t=>x.measureText(t).width))>(img?340:370)&&f>24){f-=2;font()}
+    font();while(Math.max(...w.map(t=>x.measureText(t).width))>(img?340:g.all?292:370)&&f>24){f-=2;font()}
     x.textAlign='center';x.textBaseline='middle';x.fillStyle=g.all?'#000':'#fff';if(!g.all){x.shadowColor='#020414';x.shadowBlur=14}
     w.forEach((t,k)=>x.fillText(t,256,(img?398:260)+(k-(w.length-1)/2)*f*.92));x.shadowBlur=0;t.needsUpdate=true;kick()};
   paint();if(g.foto){const i=new Image();i.onload=()=>paint(i);i.src=g.foto}
@@ -102,7 +109,7 @@ function label(g){
 
 /* ---------- Kugeln ---------- */
 const TEMPO=1000; // hoechstes Wurftempo in Pixeln pro Sekunde
-let W=0,H=0,dpr=1,bot=0,low=0,L={x:0,y:0,w:0,h:0},Lc={x:0,y:0,s:1},balls=[],held=null,intro=-1,hit={x:0,y:0,vx:0,vy:0},wave={x:0,y:0,t:9},ptr={x:0,y:0},look={x:0,y:0};
+let W=0,H=0,dpr=1,bot=0,low=0,L={x:0,y:0,w:0,h:0},Lc={x:0,y:0,s:1},balls=[],held=null,intro=-1,wave={x:0,y:0,t:9};
 const ballScene=new THREE.Scene(),oneScene=new THREE.Scene(),ballGeo=new THREE.PlaneGeometry(2.8,2.8);
 function build(n){
   balls.forEach(b=>{b.mesh.parent.remove(b.mesh);b.mesh.material.uniforms.Lb.value.dispose();b.mesh.material.dispose()});hits.textContent='';held=null;
@@ -110,7 +117,7 @@ function build(n){
     const m=new THREE.ShaderMaterial({vertexShader:VB,fragmentShader:FB,transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,uniforms:{B:u(new V4),R:u(new V2),Lb:u(label(g)),T:time,A:u(g.all?1:0),Fl:u(0),O:u(1),Hv:u(0),Nm:u(1)}});
     const mesh=new THREE.Mesh(ballGeo,m);mesh.frustumCulled=false;mesh.renderOrder=i||99;ballScene.add(mesh);
     const el=document.createElement('a');el.href=g.url;if(!g.all){el.target='_blank';el.rel='noopener'}el.draggable=false;el.setAttribute('aria-label',g.all?g.name:'Interview mit '+g.name);const tx=document.createElement('span');tx.textContent=g.name;el.append(tx);hits.append(el);
-    const p={g,el,mesh,U:m.uniforms,k:g.all?1.12:g.gross?1.36:[.90,1,.82,.95,.86][i%5],x:0,y:0,hx:0,hy:0,vx:0,vy:0,R:0,r:0,grow:1,age:1,heat:0,ph:i*2.4};
+    const p={g,el,mesh,U:m.uniforms,k:g.all?1.42:g.gross?1.36:[.90,1,.82,.95,.86][i%5],x:0,y:0,hx:0,hy:0,vx:0,vy:0,R:0,r:0,grow:1,age:1,heat:0,ph:i*2.4};
     el.onpointerenter=e=>{if(e.pointerType==='mouse')p.hov=1};el.onpointerleave=()=>p.hov=0;el.onfocus=()=>{p.foc=el.matches(':focus-visible');kick()};el.onblur=()=>{p.foc=false;kick()};grab(p);return p});
 }
 // Feste Plaetze: gleichmaessig verteilt, Gelb in der Mitte. Dorthin gleiten die Kugeln immer zurueck.
@@ -158,9 +165,7 @@ function solve(dt){
   for(const p of balls){if(!p.r)continue;
     const qx=clamp(p.x,L.x,L.x+L.w),qy=clamp(p.y,L.y,L.y+L.h);let dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);
     if(d<p.r&&intro<0){if(d<.01){dx=0;dy=1;p.y=L.y+L.h+p.r}else{dx/=d;dy/=d;p.x+=dx*(p.r-d);p.y+=dy*(p.r-d)}
-      const v=p.vx*dx+p.vy*dy;if(v<0){p.vx-=1.35*v*dx;p.vy-=1.35*v*dy;
-        // Treffer: das Logo gibt am Aufprallpunkt leicht nach
-        const f=Math.min(1,-v/TEMPO);hit.vy+=(qx-Lc.x)/L.w*f*1.1;hit.vx-=dy*f*.5}}
+      const v=p.vx*dx+p.vy*dy;if(v<0){p.vx-=1.35*v*dx;p.vy-=1.35*v*dy}}
     if(p.x<p.r){p.x=p.r;p.vx=Math.abs(p.vx)*.35}if(p.x>W-p.r){p.x=W-p.r;p.vx=-Math.abs(p.vx)*.35}
     if(p.y<6+p.r){p.y=6+p.r;p.vy=Math.abs(p.vy)*.35}if(p.y>bot-p.r){p.y=bot-p.r;p.vy=-Math.abs(p.vy)*.35}}
 }
@@ -197,15 +202,13 @@ function frame(now){raf=0;if(document.hidden)return;const raw=(now-last)/1000||.
     p.heat+=(Math.min(1,v/420)-p.heat)*Math.min(1,dt*(v/420>p.heat?6:.9));
     const hv=p.hov||p.foc||p===held?1:0;p.U.Hv.value+=(hv-p.U.Hv.value)*Math.min(1,dt*9);
     if(v>2||p.heat>.02||Math.abs(hv-p.U.Hv.value)>.01)fast=true}
-  // Logo: sehr langsame Drehung, folgt dem Zeiger mit Verzoegerung
-  hit.vx+=(-hit.x*26-hit.vx*7)*dt;hit.vy+=(-hit.y*26-hit.vy*7)*dt;hit.x+=hit.vx*dt;hit.y+=hit.vy*dt;
-  look.x+=(ptr.x-look.x)*Math.min(1,dt*1.6);look.y+=(ptr.y-look.y)*Math.min(1,dt*1.6);
+  // Logo: ein einziges ruhiges Schwingen (rund 3 Grad, 30 Sekunden), unabhaengig von Maus und Kugeln
   logo.position.set(0,H/2-ly,0);logo.scale.setScalar(ls);
-  logo.rotation.set(clamp(.05+.035*Math.sin(clock*.21)*still+look.y*.10+hit.x,-.3,.3),clamp(.15*Math.sin(clock*.26)*still+look.x*.16+hit.y,-.36,.36),0);
+  logo.rotation.set(.05,.055*Math.sin(clock*.21)*still,0);
   wave.t+=dt;bg.un.W.value.set(wave.x,H-wave.y,wave.t*420,wave.t<2.2?(1-wave.t/2.2)**2:0);if(wave.t<2.2)fast=true;
   bg.un.R.value.set(W,H);bg.un.B.value.forEach((b,i)=>{const p=balls[i];p?b.set(p.x,H-p.y,p.R*p.grow*(st&&!i?0:1),p.heat):b.set(0,0,0,0)});
   draw(st);
-  if(!calm.matches||fast||intro>=0||Math.abs(hit.x)+Math.abs(hit.y)>.002)raf=requestAnimationFrame(frame);
+  if(!calm.matches||fast||intro>=0)raf=requestAnimationFrame(frame);
 }
 function draw(st){
   balls.forEach((p,i)=>{const one=!i&&st,r=one?st.r:p.R*p.grow;
@@ -220,8 +223,6 @@ function draw(st){
 function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
 
 /* ---------- Bedienung ---------- */
-home.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ptr.x=e.clientX/W*2-1;ptr.y=e.clientY/H*2-1;kick()}});
-home.addEventListener('pointerleave',()=>{ptr.x=ptr.y=0});
 home.addEventListener('pointerdown',e=>{if(intro>=0)return finish();
   if(e.target.closest('a,button'))return;wave={x:e.clientX,y:e.clientY,t:0}; // Tippen ins Leere schickt eine ruhige Welle los
   for(const p of balls){const dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy)||1,f=300*Math.exp(-d/320);p.vx+=dx/d*f;p.vy+=dy/d*f}kick()});

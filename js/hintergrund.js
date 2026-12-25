@@ -26,10 +26,14 @@ void main(){vec2 o=v*R;float s=min(R.x,R.y)*.75+max(R.x,R.y)*.25;
  float rim=smoothstep(.66,.78,k)*smoothstep(.96,.80,k);
  float hue=clamp(n(q*1.1+31.)*.9+heat*.7,0.,1.);
  vec3 c=mix(vec3(.010,.012,.050),vec3(.016,.026,.125),smoothstep(1.,.15,v.y));
- c+=vec3(.012,.022,.11)*hill;
+ // Dunkles Pflaume-Violett zieht langsam durch das Blau
+ float lila=smoothstep(.36,.70,n(q*.90+w*.9+vec2(17.3-T*.010,T*.012))*.5+.5*(.5+.5*sin((v.x*1.1-v.y*.5)*3.1416-1.5+T*.008)));
+ c=mix(c,vec3(.062,.010,.105),lila*.80);
+ c+=mix(vec3(.012,.022,.11),vec3(.060,.010,.095),lila)*hill;
  vec3 deep=mix(vec3(.05,.07,.62),vec3(.20,.07,.60),smoothstep(.35,.75,hue));
  vec3 ice=mix(vec3(.30,.62,1.),vec3(.45,.95,.78),smoothstep(.62,.95,hue));
+ deep=mix(deep,vec3(.40,.04,.52),lila*.85);ice=mix(ice,vec3(.96,.40,.80),lila*.80);
  c+=deep*body*on*.85;
  c=mix(c,ice,core*on*.62);
- c+=vec3(.44,.30,.92)*rim*on*.55;
+ c+=mix(vec3(.44,.30,.92),vec3(.62,.16,.62),lila)*rim*on*.55;
  gl_FragColor=vec4(c,1.);}`;
