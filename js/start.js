@@ -2,6 +2,8 @@
 /* ---------- Inhalt ---------- */
 // Die Gaeste stehen in gaeste.js
 const guests=GAESTE.map(g=>({...g,url:interviewLink(g)}));
+// Kugeln auf der Startseite: Handy 14, iPad 20, Computer 24
+const anzahl=(breite,flaeche)=>flaeche<330000?14:breite<1200?20:24;
 const ALL={name:'Alle Interviews',url:'interviews.html',all:true};
 const $=id=>document.getElementById(id),home=$('home'),nav=$('nav'),hits=$('hits'),foot=$('foot');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -66,12 +68,12 @@ function einfach(){
   const bauen=()=>{const w=home.clientWidth,h=home.clientHeight;if(!w||!h)return;
     const lw=Math.min(w*.86,h*.86,760);logo.style.width=nav.style.width=lw+'px';
     const fokus=[...hits.children].indexOf(document.activeElement);hits.textContent='';
-    const list=[ALL,...guests.slice(0,w*(h-lw*.21-150)<330000?10:16)];
+    const list=[ALL,...guests.slice(0,anzahl(w,w*(h-lw*.21-150)))];
     const els=list.map(g=>{const el=document.createElement('a'),s=document.createElement('span');el.href=g.url;if(!g.all){el.target='_blank';el.rel='noopener'}
       el.setAttribute('aria-label',g.all?g.name:'Interview mit '+g.name);s.textContent=g.name.replace(' &','\u00a0&');el.append(s);
       if(g.foto){el.classList.add('foto');el.style.backgroundImage=`linear-gradient(#050f5000 50%,#050f50e6 88%),url("${g.foto}")`}hits.append(el);return el});
     for(let d=190;d>=48;d-=4){els.forEach((el,i)=>{const g=list[i],k=g.all?1.1:g.gross?1.15:.92,px=d*k;el.style.width=el.style.height=px+'px';
-        el.style.fontSize=Math.min(26,px*(g.foto?.7:.78)/(Math.max(...g.name.split(' ').map(x=>x.length),4)*.74))+'px'});
+        el.style.fontSize=Math.min(26,px*(g.foto?.62:.78)/(Math.max(...g.name.split(' ').map(x=>x.length),4)*.74))+'px'});
       if(hits.scrollHeight<=hits.clientHeight)break}
     if(fokus>=0&&hits.children[fokus])hits.children[fokus].focus()};
   new ResizeObserver(bauen).observe(home);
@@ -133,10 +135,10 @@ function layout(){
   L={x:(W-lw)/2,y:ty,w:lw,h:lh};Lc={x:W/2,y:ty+lh/2,s:lw/LW};
   nav.style.width=lw+'px';nav.style.top=ty+lh+Math.max(10,lh*.14)+'px';
   bot=foot.offsetTop-8;L.h=nav.offsetTop+42-ty; // Kugeln prallen an Logo und Kanal-Links ab
-  const low=nav.offsetTop+44,free=W*Math.max(70,bot-low),n=free<330000?10:16;
+  const low=nav.offsetTop+44,free=W*Math.max(70,bot-low),n=anzahl(W,free);
   if(balls.length!==n+1){build(n);if(intro>=0){oneScene.add(balls[0].mesh);released=false;balls.forEach((p,i)=>p.grow=i?0:1);if(intro>2.7)intro=2.7}balls.forEach(p=>{p.x=rnd(W*.15,W*.85);p.y=rnd(low+40,bot-40)})}
   else if(ow)balls.forEach(p=>{p.x*=W/ow;p.y*=H/oh});
-  const sum=balls.reduce((a,p)=>a+p.k*p.k,0),base=Math.min(Math.max(16,(bot-low)*.23),Math.sqrt(free*.56/(sum*Math.PI)),128);
+  const sum=balls.reduce((a,p)=>a+p.k*p.k,0),base=Math.min(Math.max(16,(bot-low)*.23),Math.sqrt(free*.5/(sum*Math.PI)),128);
   balls.forEach(p=>{p.R=base*p.k;p.el.style.width=p.el.style.height=p.R*2+'px'});
   if(intro<0)for(let i=0;i<200;i++)solve(0);
 }

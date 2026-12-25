@@ -27,7 +27,7 @@ footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#f
 .einfach nav{position:static;transform:none;flex:none;margin-top:10px}
 .einfach #hits{flex:1;min-height:0;align-self:stretch;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:center;align-content:safe center;align-items:center;gap:8px;padding:8px 12px}
 .einfach #hits a{position:relative;flex:none;display:grid;place-items:center;text-align:center;line-height:1;font-weight:900;font-stretch:125%;cursor:pointer;background:radial-gradient(circle at 32% 20%,#fffb 0 4%,#fff0 16%),radial-gradient(circle,#0b1c78cc 45%,#4f9dffcc 85%,#cfc2ff);background-size:cover;background-position:center;box-shadow:inset 0 0 0 2px #bfeaff}
-.einfach #hits a.foto{align-items:end;padding-bottom:16%}
+.einfach #hits a.foto span{position:absolute;bottom:13%;text-shadow:0 1px 8px #04104a}
 .einfach #hits a:first-child{background:#ff0;color:#000}
 .einfach #hits a span{display:block;max-width:86%}
 .einfach #hits a:hover,.einfach #hits a:focus-visible{box-shadow:inset 0 0 0 3px #ff0}
