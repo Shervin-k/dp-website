@@ -197,8 +197,9 @@ function frame(now){raf=0;if(document.hidden)return;const raw=(now-last)/1000||.
   const k=Math.exp(-dt*1.7),still=calm.matches?0:1;
   for(const p of balls){const v=Math.hypot(p.vx,p.vy);
     if(p!==held){p.vx*=k;p.vy*=k;
-      // sanfter Zug zum eigenen Platz, dazu kaum merkliches Treiben
-      p.vx+=(p.hx+Math.sin(clock*.23+p.ph)*9*still-p.x)*.9*dt;p.vy+=(p.hy+Math.cos(clock*.19+p.ph*1.7)*9*still-p.y)*.9*dt}
+      // sanfter Zug zum eigenen Platz, dazu staendiges ruhiges Schweben: jede Kugel zieht ihre eigene Bahn
+      const weg=(14+p.R*.22)*still;
+      p.vx+=(p.hx+(Math.sin(clock*.52+p.ph)+.5*Math.sin(clock*.31+p.ph*2.3))*weg-p.x)*.9*dt;p.vy+=(p.hy+(Math.cos(clock*.45+p.ph*1.7)+.5*Math.sin(clock*.27+p.ph*3.1))*weg-p.y)*.9*dt}
     p.heat+=(Math.min(1,v/420)-p.heat)*Math.min(1,dt*(v/420>p.heat?6:.9));
     const hv=p.hov||p.foc||p===held?1:0;p.U.Hv.value+=(hv-p.U.Hv.value)*Math.min(1,dt*9);
     if(v>2||p.heat>.02||Math.abs(hv-p.U.Hv.value)>.01)fast=true}
