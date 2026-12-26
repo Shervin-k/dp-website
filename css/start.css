@@ -28,6 +28,9 @@ nav a:focus-visible{outline-offset:-3px;outline-color:#000}
 .intro #hits{pointer-events:none}
 footer{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:20px;font-size:13px;font-weight:500;color:#aeb8e6}
 footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#ff0}
+/* Waehrend die Kugeln fallen */
+.faellt #hits{pointer-events:none}
+.faellt footer{opacity:0;transition:opacity .12s}
 /* Einfache Version ohne WebGL */
 .einfach{display:flex;flex-direction:column;align-items:center;touch-action:auto;background:radial-gradient(70% 45% at 90% 45%,#2a1f8a88,transparent 70%),radial-gradient(70% 45% at 5% 75%,#1230a088,transparent 70%),#03040f}
 .einfach canvas{display:none}

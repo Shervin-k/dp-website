@@ -118,7 +118,7 @@ function build(n){
     const mesh=new THREE.Mesh(ballGeo,m);mesh.frustumCulled=false;mesh.renderOrder=i||99;ballScene.add(mesh);
     const el=document.createElement('a');el.href=g.url;if(!g.all){el.target='_blank';el.rel='noopener'}el.draggable=false;el.setAttribute('aria-label',g.all?g.name:'Interview mit '+g.name);const tx=document.createElement('span');tx.textContent=g.name;el.append(tx);hits.append(el);
     const p={g,el,mesh,U:m.uniforms,k:g.all?1.42:g.gross?1.36:[.90,1,.82,.95,.86][i%5],x:0,y:0,hx:0,hy:0,vx:0,vy:0,R:0,r:0,grow:1,age:1,heat:0,ph:i*2.4};
-    el.onpointerenter=e=>{if(e.pointerType==='mouse')p.hov=1};el.onpointerleave=()=>p.hov=0;el.onfocus=()=>{p.foc=el.matches(':focus-visible');kick()};el.onblur=()=>{p.foc=false;kick()};grab(p);return p});
+    el.onpointerenter=e=>{if(e.pointerType==='mouse')p.hov=1};el.onpointerleave=()=>p.hov=0;el.onfocus=()=>{p.foc=el.matches(':focus-visible');kick()};el.onblur=()=>{p.foc=false;kick()};grab(p);if(g.all)el.addEventListener('click',e=>{if(calm.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();fallen()});return p});
 }
 // Feste Plaetze: gleichmaessig verteilt, Gelb in der Mitte. Dorthin gleiten die Kugeln immer zurueck.
 const halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
@@ -164,10 +164,10 @@ function solve(dt){
     const v=(b.vx-a.vx)*dx+(b.vy-a.vy)*dy;if(v<0){const q=-1.2*v/m;a.vx-=dx*q*ma;a.vy-=dy*q*ma;b.vx+=dx*q*mb;b.vy+=dy*q*mb}}
   for(const p of balls){if(!p.r)continue;
     const qx=clamp(p.x,L.x,L.x+L.w),qy=clamp(p.y,L.y,L.y+L.h);let dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);
-    if(d<p.r&&intro<0){if(d<.01){dx=0;dy=1;p.y=L.y+L.h+p.r}else{dx/=d;dy/=d;p.x+=dx*(p.r-d);p.y+=dy*(p.r-d)}
+    if(d<p.r&&intro<0&&fall<0){if(d<.01){dx=0;dy=1;p.y=L.y+L.h+p.r}else{dx/=d;dy/=d;p.x+=dx*(p.r-d);p.y+=dy*(p.r-d)}
       const v=p.vx*dx+p.vy*dy;if(v<0){p.vx-=1.35*v*dx;p.vy-=1.35*v*dy}}
     if(p.x<p.r){p.x=p.r;p.vx=Math.abs(p.vx)*.35}if(p.x>W-p.r){p.x=W-p.r;p.vx=-Math.abs(p.vx)*.35}
-    if(p.y<6+p.r){p.y=6+p.r;p.vy=Math.abs(p.vy)*.35}if(p.y>bot-p.r){p.y=bot-p.r;p.vy=-Math.abs(p.vy)*.35}}
+    if(p.y<6+p.r){p.y=6+p.r;p.vy=Math.abs(p.vy)*.35}if(fall<0&&p.y>bot-p.r){p.y=bot-p.r;p.vy=-Math.abs(p.vy)*.35}}
 }
 
 /* ---------- Intro ----------
@@ -180,10 +180,20 @@ function introState(t){
 function play(){
   // Intro nur einmal pro Besuch. Zum Testen: ?intro an die Adresse haengen.
   let seen=false;try{seen=sessionStorage.getItem('intro')==='1'&&!location.search.includes('intro');sessionStorage.setItem('intro','1')}catch(e){}
-  if(calm.matches||seen)return finish();
+  let von='';try{von=sessionStorage.getItem('von');sessionStorage.removeItem('von');clock=Math.max(0,+(sessionStorage.getItem('zeit')||40)-40)}catch(e){}
+  if(calm.matches||seen){finish();if(von==='unten'&&!calm.matches)steigen();return}
   intro=0;released=false;held=null;home.classList.add('intro');balls.forEach((p,i)=>{p.grow=p.age=i?0:1;p.vx=p.vy=0});oneScene.add(balls[0].mesh);kick()}
 function release(){released=true;balls.forEach((p,i)=>{if(i)p.age=-i*.035})}
 function finish(){intro=-1;if(!released)release();disc.value.set(0,0,0);const a=balls[0];a.x=a.hx;a.y=a.hy;a.vx=a.vy=0;a.grow=a.age=1;ballScene.add(a.mesh);home.classList.remove('intro');kick()}
+
+/* ---------- Schwerkraft ----------
+   Klick auf Alle Interviews: kurze Stille, dann faellt alles, dann kommt interviews.html.
+   Zurueck von dort steigen die Kugeln wieder auf. */
+let fall=-1,steig=-1;
+function fallen(){if(fall>=0||intro>=0)return;fall=0;held=null;balls.forEach(p=>{p.vx*=.2;p.vy*=.2;p.hov=0});home.classList.add('faellt');kick()}
+function heben(px){nav.style.translate=px?`0 ${-px}px`:''}
+function steigen(){fall=-1;steig=0;home.classList.remove('faellt');heben(0);balls.forEach(p=>{p.vx=p.vy=p.heat=0;p.grow=p.age=1;p.x=p.hx;p.y=p.hy+H*2});kick()}
+addEventListener('pageshow',e=>{if(e.persisted&&fall>=0){try{sessionStorage.removeItem('von')}catch(e){}steigen()}});
 
 /* ---------- Schleife ---------- */
 let last=0,raf=0,clock=0;
@@ -193,10 +203,14 @@ function frame(now){raf=0;if(document.hidden)return;const raw=(now-last)/1000||.
     st=introState(intro);const a=balls[0],gross=Math.min(1.35,W*.9/L.w);a.x=st.x;a.y=st.y;a.vx=a.vy=0;
     ls=Lc.s*mix(gross*(1+.03*seg(intro,0,1.9)),1,st.q);ly=mix(H/2,Lc.y,st.q);disc.value.set(st.x*dpr,(H-st.y)*dpr,st.r*dpr)}}
   if(released)for(const p of balls)if(p.age<1){p.age=Math.min(1,p.age+dt/.8);p.grow=out(clamp(p.age));fast=true}
-  if(intro<0||released)for(let i=0;i<4;i++){solve(dt/4);if(st){balls[0].x=st.x;balls[0].y=st.y}}
+  let lift=0;
+  if(fall>=0){fall+=dt;if(fall>.16)for(const p of balls)p.vy+=H*4.6*dt;lift=seg(fall,.24,.84)**2*H*.75;heben(lift);
+    if(fall>.86){try{sessionStorage.setItem('zeit',(clock+40).toFixed(2))}catch(e){}location.href=ALL.url;return}}
+  if(steig>=0){steig+=dt;balls.forEach((p,i)=>{const q=out(seg(steig,i*.018,i*.018+.95));p.x=p.hx;p.y=p.hy+(1-q)*H*1.2;p.vx=p.vy=0});lift=(1-out(seg(steig,0,.8)))*H*.35;heben(lift);if(steig>1.5){steig=-1;heben(0)}}
+  else if(intro<0||released)for(let i=0;i<4;i++){solve(dt/4);if(st){balls[0].x=st.x;balls[0].y=st.y}}
   const k=Math.exp(-dt*1.7),still=calm.matches?0:1;
   for(const p of balls){const v=Math.hypot(p.vx,p.vy);
-    if(p!==held){p.vx*=k;p.vy*=k;
+    if(p!==held&&fall<0&&steig<0){p.vx*=k;p.vy*=k;
       // sanfter Zug zum eigenen Platz, dazu staendiges ruhiges Schweben: jede Kugel zieht ihre eigene Bahn
       const weg=(14+p.R*.22)*still;
       p.vx+=(p.hx+(Math.sin(clock*.52+p.ph)+.5*Math.sin(clock*.31+p.ph*2.3))*weg-p.x)*.9*dt;p.vy+=(p.hy+(Math.cos(clock*.45+p.ph*1.7)+.5*Math.sin(clock*.27+p.ph*3.1))*weg-p.y)*.9*dt}
@@ -204,12 +218,12 @@ function frame(now){raf=0;if(document.hidden)return;const raw=(now-last)/1000||.
     const hv=p.hov||p.foc||p===held?1:0;p.U.Hv.value+=(hv-p.U.Hv.value)*Math.min(1,dt*9);
     if(v>2||p.heat>.02||Math.abs(hv-p.U.Hv.value)>.01)fast=true}
   // Logo: ein einziges ruhiges Schwingen (rund 3 Grad, 30 Sekunden), unabhaengig von Maus und Kugeln
-  logo.position.set(0,H/2-ly,0);logo.scale.setScalar(ls);
+  logo.position.set(0,H/2-ly+lift,0);logo.scale.setScalar(ls);
   logo.rotation.set(.05,.055*Math.sin(clock*.21)*still,0);
   wave.t+=dt;bg.un.W.value.set(wave.x,H-wave.y,wave.t*420,wave.t<2.2?(1-wave.t/2.2)**2:0);if(wave.t<2.2)fast=true;
   bg.un.R.value.set(W,H);bg.un.B.value.forEach((b,i)=>{const p=balls[i];p?b.set(p.x,H-p.y,p.R*p.grow*(st&&!i?0:1),p.heat):b.set(0,0,0,0)});
   draw(st);
-  if(!calm.matches||fast||intro>=0)raf=requestAnimationFrame(frame);
+  if(!calm.matches||fast||intro>=0||steig>=0)raf=requestAnimationFrame(frame);
 }
 function draw(st){
   balls.forEach((p,i)=>{const one=!i&&st,r=one?st.r:p.R*p.grow;

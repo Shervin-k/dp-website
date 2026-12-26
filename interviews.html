@@ -9,21 +9,29 @@
 <link rel="canonical" href="https://deutschrap-plus.de/interviews.html">
 <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/schrift.css?v=20261225130536">
-<link rel="stylesheet" href="css/seiten.css?v=20261225130536">
+<link rel="stylesheet" href="css/schrift.css?v=20261226233509">
+<link rel="stylesheet" href="css/seiten.css?v=20261226233509">
 </head>
 <body>
 <canvas id="nebel" aria-hidden="true"></canvas>
 <header><a href="./" aria-label="Deutschrap Plus, zur Startseite"><img src="bilder/logo.svg" alt="" width="564" height="119"></a></header>
-<main>
+<main class="breit">
+<div class="kopf">
 <h1>Alle Interviews</h1>
-<ul id="kacheln"></ul>
+<form id="filter" role="search">
+<label for="suche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 20-4.600-4.600M10.500 17a6.500 6.500 0 1 1 0-13 6.500 6.500 0 0 1 0 13Z"/></svg><span>Gast suchen</span></label>
+<input id="suche" type="search" placeholder="Suchen" autocomplete="off" spellcheck="false" enterkeyhint="search">
+<div role="group" aria-label="Reihenfolge"><button type="button" data-ordnung="mix" aria-pressed="true">Mix</button><button type="button" data-ordnung="neu" aria-pressed="false">Neueste</button><button type="button" data-ordnung="abc" aria-pressed="false">A–Z</button></div>
+</form>
+</div>
+<p id="leer" role="status" hidden>Diesen Gast hatten wir noch nicht.</p>
+<ul id="wabe"></ul>
 <noscript><p><a href="https://www.youtube.com/@deutschrap_plus">Alle Interviews auf YouTube</a></p></noscript>
 </main>
 <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
-<script src="gaeste.js?v=20261225130536"></script>
-<script src="js/interviews.js?v=20261225130536"></script>
-<script src="js/hintergrund.js?v=20261225130536"></script>
-<script src="js/nebel.js?v=20261225130536"></script>
+<script src="js/hintergrund.js?v=20261226233509"></script>
+<script src="js/nebel.js?v=20261226233509"></script>
+<script src="gaeste.js?v=20261226233509"></script>
+<script src="js/interviews.js?v=20261226233509"></script>
 </body>
 </html>
