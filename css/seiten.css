@@ -1,13 +1,19 @@
 /* Interview-Uebersicht, Impressum, Datenschutz */
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-/* Kein Nachfedern am Seitenende, sonst wackelt die ganze Seite mit */
-html{background:#03040f;overscroll-behavior:none}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;font:600 16px/1.4 Archivo,Arial,sans-serif}
+html{background:#03040f}
+body{position:relative;margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;font:600 16px/1.4 Archivo,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid #ff0;outline-offset:3px}
-/* lvh bleibt gleich, wenn auf dem Handy die Adressleiste ein- und ausklappt. So springt der Hintergrund beim Scrollen nicht */
-#nebel{position:fixed;left:0;top:0;z-index:-1;width:100%;height:100vh;height:100lvh;background:radial-gradient(70% 45% at 90% 45%,#2a1f8a66,transparent 70%),#03040f}
+#nebel{position:fixed;left:0;top:0;z-index:-1;width:100%;height:100%;background:radial-gradient(70% 45% at 90% 45%,#2a1f8a66,transparent 70%),#03040f}
+/* Mit Maus: kein Nachfedern am Seitenende, sonst wackelt die ganze Seite mit. Auf Handys nie setzen, dort rollt die Seite sonst nicht nach */
+@media(hover:hover) and (pointer:fine){html{overscroll-behavior:none}}
+/* Handy und Tablet: Der Hintergrund gehoert zur Seite und reicht bis unten. Fest verankert liesse Safari hinter der Browserleiste einen schwarzen Streifen.
+   Unten geht er weich in die Seitenfarbe ueber, die Safari hinter der Leiste und beim Nachfedern zeigt */
+@media(hover:none) and (pointer:coarse){
+  html{background:#0a0a2b}
+  #nebel{position:absolute;-webkit-mask-image:linear-gradient(#000 calc(100% - 190px),transparent);mask-image:linear-gradient(#000 calc(100% - 190px),transparent)}
+}
 header,main{width:min(1200px,100% - 40px);margin:0 auto}
 header{padding:max(22px,3vh) 0 0}
 header a{display:inline-block}
