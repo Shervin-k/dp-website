@@ -21,6 +21,7 @@ if(g){
       if(!ruhig.matches)start()};
     const start=()=>{if(!raf)raf=requestAnimationFrame(malen)};
     new ResizeObserver(()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;c.width=Math.round(w*.5);c.height=Math.round(h*.5);g.viewport(0,0,c.width,c.height);g.uniform2f(R,w,h);letzte=0;start()}).observe(c);
+    addEventListener('pagehide',()=>{try{sessionStorage.setItem('zeit',uhr().toFixed(2))}catch(e){}});
     document.addEventListener('visibilitychange',start);ruhig.addEventListener('change',start);
   }
 }

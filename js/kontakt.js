@@ -2,6 +2,9 @@
 {
 const form=document.getElementById('formular'),meldung=document.getElementById('meldung'),danke=document.getElementById('danke'),knopf=form.querySelector('button'),wort=knopf.querySelector('span');
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+// Wenn sich das Formular oeffnet, laeuft eine Welle durch den Hintergrund
+const auf=form.querySelector('.blatt').getAnimations()[0];
+if(auf&&window.NEBEL)setTimeout(()=>{const r=form.getBoundingClientRect();NEBEL.welle(r.left+r.width/2,r.top+r.height/2)},Math.max(0,760-(auf.currentTime||0)));
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(knopf.disabled)return;
   meldung.textContent='';knopf.disabled=true;wort.textContent='Moment';
@@ -10,7 +13,7 @@ form.addEventListener('submit',async e=>{
     const antwort=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form),signal:stopp.signal}),daten=await antwort.json();
     if(!antwort.ok||!daten.success)throw Error(daten.message);
     fertig();
-  }catch(f){meldung.innerHTML='Das hat nicht geklappt. Dein Text ist noch da. Versuch es bitte noch einmal oder schreib an <a href="mailto:hallo@deutschrap-plus.de">hallo@deutschrap-plus.de</a>.'}
+  }catch(f){meldung.textContent='Das hat nicht geklappt. Dein Text ist noch da. Versuch es bitte gleich noch einmal.'}
   clearTimeout(uhr);knopf.disabled=false;wort.textContent='Senden';
 });
 // Das Formular faellt, die gelbe Platte bleibt, wandert in die Mitte und waechst zur Danke-Kugel

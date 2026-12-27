@@ -142,7 +142,7 @@ ${[alle,...gaeste.map((g,i)=>kugel(g,stil(i+1)))].join('\n')}
 </section>
 <nav class="kanaele" aria-label="Kanäle"><h2>Deutschrap Plus folgen</h2><div>${kanaele}</div></nav>
 </main>
-<footer><a href="../kontakt.html">Kontakt</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></footer>
+<footer><a href="../kontakt.html">Kontakt</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../bildnachweise.html">Bildnachweise</a></footer>
 <div class="leiste" inert>${foto?`<img src="../${foto}" alt="" width="640" height="640">`:''}<span>${e(g.name)}</span>${yt?knopf('gelb',g.youtube,'YouTube','Ansehen'):knopf('gelb',sp,'Podcast','Anhören')}</div>
 <script src="../js/hintergrund.js"></script>
 <script src="../js/nebel.js"></script>

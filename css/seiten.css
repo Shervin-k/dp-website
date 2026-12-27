@@ -1,19 +1,28 @@
 /* Interview-Uebersicht, Impressum, Datenschutz */
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#03040f;color:#fff;font:600 16px/1.4 Archivo,Arial,sans-serif}
+/* Kein Nachfedern am Seitenende, sonst wackelt die ganze Seite mit */
+html{background:#03040f;overscroll-behavior:none}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;font:600 16px/1.4 Archivo,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid #ff0;outline-offset:3px}
-#nebel{position:fixed;inset:0;z-index:-1;width:100%;height:100%;background:radial-gradient(70% 45% at 90% 45%,#2a1f8a66,transparent 70%),#03040f}
+/* lvh bleibt gleich, wenn auf dem Handy die Adressleiste ein- und ausklappt. So springt der Hintergrund beim Scrollen nicht */
+#nebel{position:fixed;left:0;top:0;z-index:-1;width:100%;height:100vh;height:100lvh;background:radial-gradient(70% 45% at 90% 45%,#2a1f8a66,transparent 70%),#03040f}
 header,main{width:min(1200px,100% - 40px);margin:0 auto}
 header{padding:max(22px,3vh) 0 0}
 header a{display:inline-block}
 header img{display:block;width:clamp(170px,22vw,260px);height:auto}
 main{flex:1;padding-bottom:40px}
 h1{margin:clamp(28px,5vh,56px) 0 clamp(18px,3vh,32px);font-size:clamp(32px,6vw,68px);line-height:1;font-weight:900;font-stretch:125%}
-main>h2{display:block;margin:40px 0 12px;padding:0;font-size:24px}.nachweise{margin:0;padding:0;list-style:none;font-weight:500;line-height:1.8}.nachweise a{text-decoration:underline;text-underline-offset:3px}.nachweise a:hover{color:#ff0}
+.text{width:min(820px,100% - 40px)}
+.text h1{margin-bottom:clamp(18px,3vh,28px);font-size:clamp(min(34px,9.4vw),6vw,60px)}
+header:has(+.text){width:min(820px,100% - 40px)}
+.tafel{padding:clamp(22px,4vw,44px);border:1px solid #ffffff1f;border-radius:24px;background:#17182af5;color:#eceefa}
+.tafel h2{margin:36px 0 8px;font-size:21px;line-height:1.25;font-weight:800;font-stretch:112%;color:#fff}
+.tafel>:first-child{margin-top:0}.tafel>:last-child{margin-bottom:0}
+.nachweise{margin:0;padding:0;list-style:none;font-weight:500;line-height:1.8}.nachweise a{text-decoration:underline;text-underline-offset:3px}.nachweise a:hover{color:#ff0}
 main p a{text-decoration:underline;text-underline-offset:3px}main p a:hover{color:#ff0}
-.text p{max-width:44em;font-weight:500;line-height:1.65}
+.tafel p{margin:0 0 14px;font-size:17px;font-weight:450;line-height:1.65}.tafel a{overflow-wrap:anywhere}
 /* Wabe */
 html:has(.breit),body:has(.breit){overflow-x:clip}
 main.breit{width:100%;padding-bottom:28px}
@@ -55,6 +64,6 @@ header,.kopf,main+footer{transition:opacity .35s,translate .5s cubic-bezier(.2,.
 @media(min-width:701px) and (max-width:900px){.kopf h1{font-size:4.300vw}#filter input{width:158px}}
 @media(max-width:700px){.kopf{gap:12px}#filter{width:100%}#filter input{width:0;padding-right:6px}#filter button{padding:0 11px;font-size:14px;font-stretch:100%;min-width:46px}}
 @media(max-height:500px){header{padding-top:12px}.kopf{margin-top:10px}.kopf h1{font-size:30px}#filter{height:44px}#filter label{top:11px}}
-footer{display:flex;justify-content:center;gap:20px;font-size:13px;font-weight:500;color:#aeb8e6}
+footer{display:flex;justify-content:center;gap:clamp(10px,3.6vw,20px);font-size:13px;font-weight:500;color:#aeb8e6}
 footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#ff0}
 @media(prefers-reduced-motion:reduce){header,.kopf,main+footer,#wabe a::after{transition:none}}

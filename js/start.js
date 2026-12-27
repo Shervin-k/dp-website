@@ -197,6 +197,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&fall>=0){try{sessionStorage.remo
 
 /* ---------- Schleife ---------- */
 let last=0,raf=0,clock=0;
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('zeit',(clock+40).toFixed(2))}catch(e){}});
 function frame(now){raf=0;if(document.hidden)return;const raw=(now-last)/1000||.016,dt=Math.min(.04,raw);last=now;clock+=dt;
   time.value=calm.matches?40:clock+40;let st=null,ly=Lc.y,ls=Lc.s,fast=!!held;
   if(intro>=0){intro+=Math.min(.05,raw);if(intro>2.6&&!released)release();if(intro>=END)finish();else{
