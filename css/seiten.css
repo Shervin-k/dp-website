@@ -13,6 +13,7 @@ main{flex:1;padding-bottom:40px}
 h1{margin:clamp(28px,5vh,56px) 0 clamp(18px,3vh,32px);font-size:clamp(32px,6vw,68px);line-height:1;font-weight:900;font-stretch:125%}
 main>h2{display:block;margin:40px 0 12px;padding:0;font-size:24px}.nachweise{margin:0;padding:0;list-style:none;font-weight:500;line-height:1.8}.nachweise a{text-decoration:underline;text-underline-offset:3px}.nachweise a:hover{color:#ff0}
 main p a{text-decoration:underline;text-underline-offset:3px}main p a:hover{color:#ff0}
+.text p{max-width:44em;font-weight:500;line-height:1.65}
 /* Wabe */
 html:has(.breit),body:has(.breit){overflow-x:clip}
 main.breit{width:100%;padding-bottom:28px}
