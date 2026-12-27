@@ -67,12 +67,14 @@ function legen(sofort){
 /* ---------- Regen, Lupe, Anfassen ---------- */
 let zeit=0,letzte=0,raf=0,lupe={x:0,y:0,k:0},zeiger=null,scrollAlt=0,start=0,auf=-1,gehalten=null,gelandet=false;
 const FALL=.52,GEHT=.6,sanft=x=>{x=clamp(x);return x*x*(3-2*x)};let gehe=null,heim=null;
+function hinein(g){if(g.weg||g!==gehe)return;g.weg=true;sessionStorage.setItem('kugel',JSON.stringify({x:W/2,y:innerHeight*.44,d:g.gross}));sessionStorage.setItem('platz',scrollY);merken();location.href=g.p.a.href}
 function oeffnen(p){
   // Seite schon laden, wenn der Finger oder die Maus da ist, dann gibt es beim Wechsel keine Pause
   const vor=()=>{if(p.vor)return;p.vor=true;const l=document.createElement('link');l.rel='prefetch';l.href=p.a.href;document.head.append(l)};
   p.a.addEventListener('pointerenter',vor);p.a.addEventListener('focus',vor);
   p.a.addEventListener('click',e=>{if(e.defaultPrevented||ruhig.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(gehe||auf>=0)return;fertig();heim=null;
-    gehe={p,t:0,x:p.px,y:p.py,s:p.s0,gross:Math.min(W*.56,innerHeight*.42,360)};p.li.classList.add('gross');document.body.classList.add('geht');los()});
+    gehe={p,t:0,x:p.px,y:p.py,s:p.s0,gross:Math.min(W*.56,innerHeight*.42,360)};p.li.classList.add('gross');document.body.classList.add('geht');los();
+    const g=gehe;setTimeout(()=>hinein(g),1500)}); // falls ein langsames Geraet mit der Animation nicht hinterherkommt
 }
 
 function regnen(){
@@ -119,7 +121,7 @@ function bild(jetzt){
     p.px=x;p.py=y}
   if(window.NEBEL)NEBEL.kugel(lupe.x,lupe.y+oben-sy,nah?D*.62:0,lupe.k*.6);
   if(auf>=0){auf+=dt;if(auf>.72){sessionStorage.setItem('von','unten');merken();location.href='./';return}laeuft=true}
-  if(gehe){gehe.t+=dt;laeuft=true;if(gehe.t>GEHT){sessionStorage.setItem('kugel',JSON.stringify({x:W/2,y:h*.44,d:gehe.gross}));sessionStorage.setItem('platz',sy);merken();const ziel=gehe.p.a.href;gehe.t=GEHT;if(!gehe.weg){gehe.weg=true;location.href=ziel}return}}
+  if(gehe){gehe.t+=dt;laeuft=true;if(gehe.t>GEHT){gehe.t=GEHT;hinein(gehe);return}}
   if(heim){heim.t+=dt;laeuft=true;if(heim.t>.35)heim.p.li.classList.remove('gross','sofort');if(heim.t>.75)heim=null}
   if(gehalten||lupe.k>.01)laeuft=true;
   if(laeuft)los();
