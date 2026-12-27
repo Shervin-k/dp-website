@@ -5,11 +5,12 @@
 // foto: z. B. 'bilder/olexesh.jpg', erscheint dann automatisch in Kugel und Kachel.
 // datum: Erscheinungstag des Interviews (JJJJ-MM-TT), bestimmt die Reihenfolge in der Übersicht.
 // gross: true macht die Kugel größer.
+// seite: eigene Interview-Seite. entwurf: true heisst, sie ist nur mit interviews.html?vorschau verlinkt, sonst geht es wie bisher zu YouTube oder Spotify.
 const GAESTE = [
   {name: 'Kool Savas', slug: 'koolsavas', foto: 'bilder/kool-savas.jpg', youtube: 'https://www.youtube.com/watch?v=fCiZmqDyDo4', spotify: '', datum: '2024-03-13', gross: true},
   {name: 'Samra', slug: 'samra', foto: 'bilder/samra.jpg', youtube: 'https://www.youtube.com/watch?v=aW2qGeSFSVw', spotify: '', datum: '2025-03-02', gross: true},
   {name: 'Olexesh', slug: 'olexesh', foto: 'bilder/olexesh.jpg', youtube: 'https://www.youtube.com/watch?v=PM09n0nv14Q', spotify: 'https://open.spotify.com/episode/7bDIA6n0I4RjelaZVWrgHB', datum: '2023-12-14', gross: true},
-  {name: 'Prinz Pi', slug: 'prinzpi', foto: 'bilder/prinz-pi.jpg', youtube: 'https://www.youtube.com/watch?v=vz4BiyWnRJM', spotify: '', datum: '2025-05-19', gross: true},
+  {name: 'Prinz Pi', slug: 'prinzpi', foto: 'bilder/prinz-pi.jpg', youtube: 'https://www.youtube.com/watch?v=vz4BiyWnRJM', spotify: '', datum: '2025-05-19', seite: 'interview/prinz-pi.html', entwurf: true, gross: true},
   {name: 'Tream', slug: 'tream', foto: 'bilder/tream.jpg', youtube: 'https://www.youtube.com/watch?v=gaEIoBw1O-c', spotify: 'https://open.spotify.com/episode/580a4fw2GIV3j80uvFZHwQ', datum: '2023-10-05', gross: true},
   {name: 'Veysel', slug: 'veysel', foto: 'bilder/veysel.jpg', youtube: 'https://www.youtube.com/watch?v=oVH7oHgwZ0E', spotify: '', datum: '2025-02-03', gross: true},
   {name: 'Haiyti', slug: 'haiyti', foto: 'bilder/haiyti.jpg', youtube: 'https://www.youtube.com/watch?v=h77nV0G8Nkg', spotify: '', datum: '2026-12-10', gross: false},
@@ -37,11 +38,15 @@ const GAESTE = [
   {name: 'Mosenu', slug: 'mosenu', foto: '', youtube: 'https://www.youtube.com/watch?v=BQVAixUhGZU', spotify: 'https://open.spotify.com/episode/37ZSXCPXxWyG2QzyGg5wVN', datum: '2023-11-15', gross: false},
   {name: 'Orkan Çe', slug: 'orkance', foto: '', youtube: 'https://www.youtube.com/watch?v=nLmst0URGAA', spotify: 'https://open.spotify.com/episode/0qvLsEKBXOHqmUDlovqb8I', datum: '2022-08-08', gross: false},
   {name: 'Jan Rode', slug: 'janrode', foto: '', youtube: 'https://www.youtube.com/watch?v=pZ_kex1q8B0', spotify: 'https://open.spotify.com/episode/2fl7aajFuKEYLbJlsFKqNS', datum: '2023-08-17', gross: false},
-  {name: 'Falk Schacht', slug: 'falkschacht', foto: '', youtube: '', spotify: 'https://open.spotify.com/episode/6q56wIAal8pw3kndsoMJ4M', datum: '2022-11-21', gross: false},
+  {name: 'Falk Schacht', slug: 'falkschacht', foto: '', youtube: '', spotify: 'https://open.spotify.com/episode/6q56wIAal8pw3kndsoMJ4M', datum: '2022-11-21', seite: 'interview/falk-schacht.html', entwurf: true, fotoEntwurf: 'bilder/interview/falk-schacht.jpg', gross: false},
   {name: 'Patrick Thiede', slug: 'patrickthiede', foto: '', youtube: 'https://www.youtube.com/watch?v=lkVgmUx36q4', spotify: 'https://open.spotify.com/episode/1xGtuWEypQEVDhkCxUNdRK', datum: '2022-12-19', gross: false},
   {name: 'Phillip Böndel', slug: 'phillipboendel', foto: '', youtube: '', spotify: 'https://open.spotify.com/episode/0EehUlFc323pFgTWudwcT0', datum: '2023-05-08', gross: false},
   {name: 'Pascal Kerouche', slug: 'pascalkerouche', foto: '', youtube: 'https://www.youtube.com/watch?v=bNTz5ivRwDE', spotify: 'https://open.spotify.com/episode/7rbVlXTvkfveDcBkYrplU4', datum: '2023-05-17', gross: false},
 ];
 
-// YouTube vor Spotify. Fehlt beides, geht es zur Kachel in der Übersicht.
-const interviewLink = g => g.youtube || g.spotify || 'interviews.html#' + g.slug;
+// Vorschau gilt, bis der Tab geschlossen wird
+const VORSCHAU = (() => { try { if (/[?&]vorschau/.test(location.search)) sessionStorage.setItem('vorschau', '1'); return sessionStorage.getItem('vorschau') === '1' } catch (e) { return false } })();
+if (VORSCHAU) for (const g of GAESTE) g.foto = g.foto || g.fotoEntwurf || '';
+
+// Eigene Seite vor YouTube vor Spotify. Fehlt alles, geht es zur Kachel in der Übersicht.
+const interviewLink = g => (g.seite && (!g.entwurf || VORSCHAU) && g.seite) || g.youtube || g.spotify || 'interviews.html#' + g.slug;

@@ -62,7 +62,7 @@ function einfach(){
     const lw=Math.min(w*.86,h*.86,760);logo.style.width=nav.style.width=lw+'px';
     const fokus=[...hits.children].indexOf(document.activeElement);hits.textContent='';
     const list=[ALL,...guests.slice(0,anzahl(w,w*(h-lw*.21-150)))];
-    const els=list.map(g=>{const el=document.createElement('a'),s=document.createElement('span');el.href=g.url;if(!g.all){el.target='_blank';el.rel='noopener'}
+    const els=list.map(g=>{const el=document.createElement('a'),s=document.createElement('span');el.href=g.url;if(/^http/.test(g.url)){el.target='_blank';el.rel='noopener'}
       el.setAttribute('aria-label',g.all?g.name:'Interview mit '+g.name);s.textContent=g.name.replace(' &','\u00a0&');el.append(s);
       if(g.foto){el.classList.add('foto');el.style.backgroundImage=`linear-gradient(#02041400 48%,#020414f2 86%),url("${g.foto}")`}hits.append(el);return el});
     for(let d=190;d>=48;d-=4){els.forEach((el,i)=>{const g=list[i],k=g.all?1.1:g.gross?1.15:.92,px=d*k;el.style.width=el.style.height=px+'px';
@@ -116,7 +116,7 @@ function build(n){
   balls=[ALL,...guests.slice(0,n)].map((g,i)=>{
     const m=new THREE.ShaderMaterial({vertexShader:VB,fragmentShader:FB,transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,uniforms:{B:u(new V4),R:u(new V2),Lb:u(label(g)),T:time,A:u(g.all?1:0),Fl:u(0),O:u(1),Hv:u(0),Nm:u(1)}});
     const mesh=new THREE.Mesh(ballGeo,m);mesh.frustumCulled=false;mesh.renderOrder=i||99;ballScene.add(mesh);
-    const el=document.createElement('a');el.href=g.url;if(!g.all){el.target='_blank';el.rel='noopener'}el.draggable=false;el.setAttribute('aria-label',g.all?g.name:'Interview mit '+g.name);const tx=document.createElement('span');tx.textContent=g.name;el.append(tx);hits.append(el);
+    const el=document.createElement('a');el.href=g.url;if(/^http/.test(g.url)){el.target='_blank';el.rel='noopener'}el.draggable=false;el.setAttribute('aria-label',g.all?g.name:'Interview mit '+g.name);const tx=document.createElement('span');tx.textContent=g.name;el.append(tx);hits.append(el);
     const p={g,el,mesh,U:m.uniforms,k:g.all?1.42:g.gross?1.36:[.90,1,.82,.95,.86][i%5],x:0,y:0,hx:0,hy:0,vx:0,vy:0,R:0,r:0,grow:1,age:1,heat:0,ph:i*2.4};
     el.onpointerenter=e=>{if(e.pointerType==='mouse')p.hov=1};el.onpointerleave=()=>p.hov=0;el.onfocus=()=>{p.foc=el.matches(':focus-visible');kick()};el.onblur=()=>{p.foc=false;kick()};grab(p);if(g.all)el.addEventListener('click',e=>{if(calm.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();fallen()});return p});
 }

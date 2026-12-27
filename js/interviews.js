@@ -16,13 +16,14 @@ function rillen(seed,farbe,von,anzahl){
 const woerter=name=>name.split(' ').reduce((a,t)=>{if(t==='&')a[a.length-1]+=' &';else a.push(t);return a},[]);
 const messer=document.createElement('canvas').getContext('2d');
 const breite=t=>{messer.font='800 100px Archivo, Arial, sans-serif';return messer.measureText(t).width*1.2/100};
+let heimkehr='';try{heimkehr=JSON.parse(sessionStorage.getItem('heim')).slug}catch(e){}
 const kugeln=GAESTE.map((g,i)=>{
   const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
-  a.href=interviewLink(g);a.target='_blank';a.rel='noopener';a.draggable=false;a.setAttribute('aria-label','Interview mit '+g.name);
+  a.href=interviewLink(g);const eigen=!/^http/.test(interviewLink(g));if(!eigen){a.target='_blank';a.rel='noopener'}a.draggable=false;a.setAttribute('aria-label','Interview mit '+g.name);
   const ohneFoto=()=>{li.className='ohne';s.textContent='';woerter(g.name).forEach(t=>{const w=document.createElement('b');w.textContent=t;s.append(w,' ')});a.style.backgroundImage=rillen(i*1.7,'#8b7dff',30,7)};
-  if(g.foto){const b=new Image();b.alt='';b.decoding='async';b.draggable=false;b.onerror=()=>{b.remove();ohneFoto()};b.src=g.foto;a.append(b)}else ohneFoto();
+  if(g.foto){const b=new Image();b.alt='';b.decoding=g.slug===heimkehr?'sync':'async';b.draggable=false;b.onerror=()=>{b.remove();ohneFoto()};b.src=g.foto;a.append(b)}else ohneFoto();
   if(!s.firstChild)s.textContent=g.name;a.append(s);li.append(a);li.id=g.slug;wabe.append(li);
-  const p={g,li,a,s,i,x:0,y:0,tx:0,ty:0,ox:0,oy:0,vx:0,vy:0,zoom:1,da:1,ziel:1,ph:i*2.4,regen:null};griff(p);return p});
+  const p={g,li,a,s,i,x:0,y:0,tx:0,ty:0,ox:0,oy:0,vx:0,vy:0,zoom:1,da:1,ziel:1,ph:i*2.4,regen:null};griff(p);if(eigen)oeffnen(p);return p});
 const platten=[];
 function platte(k){
   if(!platten[k]){const li=document.createElement('li');li.className='platte';li.setAttribute('aria-hidden','true');li.style.backgroundImage=rillen(k*2.1+1,'#5a55a8',17,9);wabe.append(li);
@@ -65,10 +66,18 @@ function legen(sofort){
 }
 /* ---------- Regen, Lupe, Anfassen ---------- */
 let zeit=0,letzte=0,raf=0,lupe={x:0,y:0,k:0},zeiger=null,scrollAlt=0,start=0,auf=-1,gehalten=null,gelandet=false;
-const FALL=.52;
+const FALL=.52,GEHT=.6,sanft=x=>{x=clamp(x);return x*x*(3-2*x)};let gehe=null,heim=null;
+function oeffnen(p){
+  // Seite schon laden, wenn der Finger oder die Maus da ist, dann gibt es beim Wechsel keine Pause
+  const vor=()=>{if(p.vor)return;p.vor=true;const l=document.createElement('link');l.rel='prefetch';l.href=p.a.href;document.head.append(l)};
+  p.a.addEventListener('pointerenter',vor);p.a.addEventListener('focus',vor);
+  p.a.addEventListener('click',e=>{if(e.defaultPrevented||ruhig.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(gehe||auf>=0)return;fertig();heim=null;
+    gehe={p,t:0,x:p.px,y:p.py,s:p.s0,gross:Math.min(W*.56,innerHeight*.42,360)};p.li.classList.add('gross');document.body.classList.add('geht');los()});
+}
+
 function regnen(){
   start=0;gelandet=false;const h=innerHeight,letzteZeile=Math.min(zeilen-1,Math.floor((h-oben+scrollY)/(D*.9)));
-  for(const p of[...kugeln,...platten]){p.regen=null;if(!p.ziel)continue;p.da=1;const y=p.ty+oben-scrollY;if(y<h+D&&y>-D)p.regen={warten:(letzteZeile-p.zeile)*.075+rnd(p.i)*.09,hoehe:y+D*(1+rnd(p.i+50)*.8),seite:(rnd(p.i+9)-.5)*D*.5}}
+  for(const p of[...kugeln,...platten]){p.regen=null;if(!p.ziel||p===heim?.p)continue;p.da=1;const y=p.ty+oben-scrollY;if(y<h+D&&y>-D)p.regen={warten:(letzteZeile-p.zeile)*.075+rnd(p.i)*.09,hoehe:y+D*(1+rnd(p.i+50)*.8),seite:(rnd(p.i+9)-.5)*D*.5}}
 }
 const fertig=()=>{for(const p of[...kugeln,...platten])p.regen=null};
 function bild(jetzt){
@@ -78,7 +87,7 @@ function bild(jetzt){
   let zx,zy,zk=0;
   if(maus.matches){if(zeiger){zx=zeiger.x;zy=zeiger.y+sy-oben;zk=1}}
   else{const mehr=document.documentElement.scrollHeight-h,q=mehr>40?clamp(sy/mehr):.5,a=Math.max(D*GROSS/2,sy-oben+D*.6),b=Math.min(wabe.offsetHeight-D*GROSS/2,sy-oben+h-D*.8);zx=W/2;zy=a+(b-a)*(.12+.76*q);zk=1}
-  if(still)zk=0;if(suche.value||gehalten)zk=0;
+  if(still)zk=0;if(suche.value||gehalten||gehe||heim)zk=0;
   if(zk){const k=lupe.k<.05?1:Math.min(1,dt*10);lupe.x+=(zx-lupe.x)*k;lupe.y+=(zy-lupe.y)*k}
   lupe.k+=(zk*(start>1.1?1:0)-lupe.k)*Math.min(1,dt*6);
   let nah=null,nahD=1e9;
@@ -99,12 +108,19 @@ function bild(jetzt){
       if(t<FALL){const q=clamp(t/FALL);y-=p.regen.hoehe*(1-q*q);x+=p.regen.seite*(1-q)}
       else{if(!gelandet){gelandet=true;if(window.NEBEL)NEBEL.welle(W/2,Math.min(h,vy+D/2))}
         const u=t-FALL;if(u>.7)p.regen=null;else y+=D*.075*Math.exp(-u*8)*Math.sin(u*19)}}
+    // Angeklickter Gast mit eigener Seite: Er waechst in die Mitte, alle anderen fallen. Auf dem Rueckweg fliegt er an seinen Platz.
+    if(gehe){if(p===gehe.p){const q=sanft(gehe.t/GEHT);x=gehe.x+(W/2-gehe.x)*q;y=gehe.y+(sy-oben+h*.44-gehe.y)*q;s=gehe.s+(gehe.gross/D-gehe.s)*q}
+      else{const t=Math.max(0,gehe.t-Math.max(0,1-vy/h)*.14-rnd(p.i)*.05);y+=h*3.4*t*t}}
+    else if(heim&&p===heim.p){const q=sanft(heim.t/.75);x=heim.x+(x-heim.x)*q;y=heim.y+sy-oben+(y-heim.y-sy+oben)*q;s=heim.d/D+(s-heim.d/D)*q}
+    p.s0=s;
     if(auf>=0){const t=Math.max(0,auf-Math.max(0,vy/h)*.16-rnd(p.i)*.05);y-=h*3.6*t*t}
     {p.li.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(s*p.da/GROSS).toFixed(4)})`;
-      const zi=p===gehalten?3:s>1.12?2:p.platte?0:1;if(zi!==p.zi)p.li.style.zIndex=p.zi=zi}
+      const zi=p===gehe?.p||p===heim?.p?5:p===gehalten?3:s>1.12?2:p.platte?0:1;if(zi!==p.zi)p.li.style.zIndex=p.zi=zi}
     p.px=x;p.py=y}
   if(window.NEBEL)NEBEL.kugel(lupe.x,lupe.y+oben-sy,nah?D*.62:0,lupe.k*.6);
   if(auf>=0){auf+=dt;if(auf>.72){sessionStorage.setItem('von','unten');merken();location.href='./';return}laeuft=true}
+  if(gehe){gehe.t+=dt;laeuft=true;if(gehe.t>GEHT){sessionStorage.setItem('kugel',JSON.stringify({x:W/2,y:h*.44,d:gehe.gross}));sessionStorage.setItem('platz',sy);merken();const ziel=gehe.p.a.href;gehe.t=GEHT;if(!gehe.weg){gehe.weg=true;location.href=ziel}return}}
+  if(heim){heim.t+=dt;laeuft=true;if(heim.t>.35)heim.p.li.classList.remove('gross','sofort');if(heim.t>.75)heim=null}
   if(gehalten||lupe.k>.01)laeuft=true;
   if(laeuft)los();
 }
@@ -134,7 +150,13 @@ addEventListener('pointerdown',()=>{if(start>.2)fertig()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)los()});
 // Zurueck zur Startseite: Die Schwerkraft kehrt sich um
 kopf.querySelector('a').addEventListener('click',e=>{if(ruhig.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(auf>=0)return;fertig();auf=0;document.body.classList.add('geht');los()});
-addEventListener('pageshow',e=>{if(e.persisted){auf=-1;document.body.classList.remove('geht');legen(true);if(!ruhig.matches&&scrollY<innerHeight)regnen();los()}});
-let alt=0;new ResizeObserver(()=>{const w=wabe.clientWidth;if(w&&w!==alt){const erst=!alt;alt=w;legen(true);if(erst&&!ruhig.matches&&scrollY<40)regnen();else if(erst)start=2}}).observe(wabe);
+addEventListener('pageshow',e=>{if(e.persisted){gehe?.p.li.classList.remove('gross');gehe=null;auf=-1;document.body.classList.remove('geht');legen(true);if(!ruhig.matches&&scrollY<innerHeight)regnen();los()}});
+// Rueckkehr von einer Interview-Seite: gleiche Stelle, und das Portraet wird wieder zur Kugel
+function zurueck(){
+  let d=null;try{d=JSON.parse(sessionStorage.getItem('heim'));sessionStorage.removeItem('heim');sessionStorage.removeItem('kugel')}catch(e){}
+  if(!d||ruhig.matches)return false;scrollTo(0,+sessionStorage.getItem('platz')||0);scrollAlt=scrollY;
+  const p=kugeln.find(k=>k.g.slug===d.slug);if(p&&d.da){heim={p,t:0,x:d.x,y:d.y,d:d.d};p.li.classList.add('gross','sofort')}
+  return true}
+let alt=0;new ResizeObserver(()=>{const w=wabe.clientWidth;if(w&&w!==alt){const erst=!alt;alt=w;legen(true);if(erst&&zurueck())regnen();else if(erst&&!ruhig.matches&&scrollY<40)regnen();else if(erst)start=2}}).observe(wabe);
 document.fonts.load('800 40px Archivo').then(()=>legen()).catch(()=>{});
 }
