@@ -118,7 +118,13 @@ function build(n){
     const mesh=new THREE.Mesh(ballGeo,m);mesh.frustumCulled=false;mesh.renderOrder=i||99;ballScene.add(mesh);
     const el=document.createElement('a');el.href=g.url;if(/^http/.test(g.url)){el.target='_blank';el.rel='noopener'}el.draggable=false;el.setAttribute('aria-label',g.all?g.name:'Interview mit '+g.name);const tx=document.createElement('span');tx.textContent=g.name;el.append(tx);hits.append(el);
     const p={g,el,mesh,U:m.uniforms,k:g.all?1.42:g.gross?1.36:[.90,1,.82,.95,.86][i%5],x:0,y:0,hx:0,hy:0,vx:0,vy:0,R:0,r:0,grow:1,age:1,heat:0,ph:i*2.4};
-    el.onpointerenter=e=>{if(e.pointerType==='mouse')p.hov=1};el.onpointerleave=()=>p.hov=0;el.onfocus=()=>{p.foc=el.matches(':focus-visible');kick()};el.onblur=()=>{p.foc=false;kick()};grab(p);if(g.all)el.addEventListener('click',e=>{if(calm.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();fallen()});return p});
+    el.onpointerenter=e=>{if(e.pointerType==='mouse')p.hov=1};el.onpointerleave=()=>p.hov=0;el.onfocus=()=>{p.foc=el.matches(':focus-visible');kick()};el.onblur=()=>{p.foc=false;kick()};grab(p);if(g.all)el.addEventListener('click',e=>{if(calm.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();fallen()});
+    else if(/^interview\//.test(g.url)){
+      // Seite schon laden, wenn der Finger oder die Maus da ist, dann gibt es beim Wechsel keine Pause
+      const vor=()=>{if(p.vor)return;p.vor=true;const l=document.createElement('link');l.rel='prefetch';l.href=g.url;document.head.append(l)};
+      el.addEventListener('pointerenter',vor);el.addEventListener('focus',vor);
+      el.addEventListener('click',e=>{if(calm.matches||!g.foto||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();fallen(p)})}
+    return p});
 }
 // Feste Plaetze: gleichmaessig verteilt, Gelb in der Mitte. Dorthin gleiten die Kugeln immer zurueck.
 const halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
@@ -157,12 +163,12 @@ function grab(p){
   el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation()}},true);
 }
 function solve(dt){
-  for(const p of balls){p.r=p.R*p.grow;if(p===held){const nx=p.tx+p.dx,ny=p.ty+p.dy,k=Math.min(1,dt*18);p.vx=clamp((nx-p.x)*9,-TEMPO,TEMPO);p.vy=clamp((ny-p.y)*9,-TEMPO,TEMPO);p.x+=(nx-p.x)*k;p.y+=(ny-p.y)*k}else{p.x+=p.vx*dt;p.y+=p.vy*dt}}
+  for(const p of balls){p.r=p.R*p.grow;if(p===ziel?.p)continue;if(p===held){const nx=p.tx+p.dx,ny=p.ty+p.dy,k=Math.min(1,dt*18);p.vx=clamp((nx-p.x)*9,-TEMPO,TEMPO);p.vy=clamp((ny-p.y)*9,-TEMPO,TEMPO);p.x+=(nx-p.x)*k;p.y+=(ny-p.y)*k}else{p.x+=p.vx*dt;p.y+=p.vy*dt}}
   // Schwere, ruhige Stoesse: wenig Rueckprall, keine Verformung
-  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j];if(!a.r||!b.r)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r+b.r-d;if(o<=0)continue;
+  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j];if(!a.r||!b.r||a===ziel?.p||b===ziel?.p)continue;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r+b.r-d;if(o<=0)continue;
     dx/=d;dy/=d;const ma=a===held?0:1/(a.r*a.r),mb=b===held?0:1/(b.r*b.r),m=ma+mb;o*=.4;a.x-=dx*o*ma/m;a.y-=dy*o*ma/m;b.x+=dx*o*mb/m;b.y+=dy*o*mb/m;
     const v=(b.vx-a.vx)*dx+(b.vy-a.vy)*dy;if(v<0){const q=-1.2*v/m;a.vx-=dx*q*ma;a.vy-=dy*q*ma;b.vx+=dx*q*mb;b.vy+=dy*q*mb}}
-  for(const p of balls){if(!p.r)continue;
+  for(const p of balls){if(!p.r||p===ziel?.p)continue;
     const qx=clamp(p.x,L.x,L.x+L.w),qy=clamp(p.y,L.y,L.y+L.h);let dx=p.x-qx,dy=p.y-qy,d=Math.hypot(dx,dy);
     if(d<p.r&&intro<0&&fall<0){if(d<.01){dx=0;dy=1;p.y=L.y+L.h+p.r}else{dx/=d;dy/=d;p.x+=dx*(p.r-d);p.y+=dy*(p.r-d)}
       const v=p.vx*dx+p.vy*dy;if(v<0){p.vx-=1.35*v*dx;p.vy-=1.35*v*dy}}
@@ -181,19 +187,31 @@ function play(){
   // Intro nur einmal pro Besuch. Zum Testen: ?intro an die Adresse haengen.
   let seen=false;try{seen=sessionStorage.getItem('intro')==='1'&&!location.search.includes('intro');sessionStorage.setItem('intro','1')}catch(e){}
   let von='';try{von=sessionStorage.getItem('von');sessionStorage.removeItem('von');clock=Math.max(0,+(sessionStorage.getItem('zeit')||40)-40)}catch(e){}
-  if(calm.matches||seen){finish();if(von==='unten'&&!calm.matches)steigen();return}
+  if(calm.matches||seen){finish();let raus=false;try{raus=sessionStorage.getItem('raus')&&performance.getEntriesByType('navigation')[0]?.type==='back_forward';sessionStorage.removeItem('raus')}catch(e){}
+    if((von==='unten'||raus)&&!calm.matches)steigen();return}
   intro=0;released=false;held=null;home.classList.add('intro');balls.forEach((p,i)=>{p.grow=p.age=i?0:1;p.vx=p.vy=0});oneScene.add(balls[0].mesh);kick()}
 function release(){released=true;balls.forEach((p,i)=>{if(i)p.age=-i*.035})}
 function finish(){intro=-1;if(!released)release();disc.value.set(0,0,0);const a=balls[0];a.x=a.hx;a.y=a.hy;a.vx=a.vy=0;a.grow=a.age=1;ballScene.add(a.mesh);home.classList.remove('intro');kick()}
 
 /* ---------- Schwerkraft ----------
    Klick auf Alle Interviews: kurze Stille, dann faellt alles, dann kommt interviews.html.
-   Zurueck von dort steigen die Kugeln wieder auf. */
-let fall=-1,steig=-1;
-function fallen(){if(fall>=0||intro>=0)return;fall=0;held=null;balls.forEach(p=>{p.vx*=.2;p.vy*=.2;p.hov=0});home.classList.add('faellt');kick()}
+   Klick auf einen Gast mit eigener Seite: Alle anderen fallen, seine Kugel wandert in die Mitte und waechst.
+   Dort uebernimmt interview.js dieselbe Kugel (sessionStorage 'kugel') und bringt sie an ihren Platz.
+   Zurueck steigen die Kugeln wieder auf. */
+let fall=-1,steig=-1,ziel=null;
+function fallen(p){if(fall>=0||intro>=0)return;fall=0;held=null;steig=-1;
+  if(p){const d=Math.min(W*.56,H*.42,360),bild=new Image();bild.src=p.g.foto;bild.alt='';bild.className='flug';bild.style.width=bild.style.height=d+'px';home.append(bild);
+    const z=ziel={p,bild,d,x:p.x,y:p.y,ein:0,q:0};p.mesh.renderOrder=200;setTimeout(()=>{if(ziel===z)weiter()},1900)} // falls ein langsames Geraet nicht hinterherkommt
+balls.forEach(p=>{p.vx*=.2;p.vy*=.2;p.hov=0});home.classList.add('faellt');kick()}
+function weiter(){const z=ziel;if(z?.weg)return;if(z)z.weg=true;
+  try{sessionStorage.setItem('raus','1');sessionStorage.removeItem('platz');if(z)sessionStorage.setItem('kugel',JSON.stringify({x:W/2,y:H*.44,d:z.d}));sessionStorage.setItem('zeit',(clock+40).toFixed(2))}catch(e){}
+  location.href=z?z.p.g.url:ALL.url}
+function fliegen(){const z=ziel,q=z.q=inOut(seg(fall,.14,1));z.ein=seg(fall,.05,.3);
+  z.p.vx=z.p.vy=0;z.p.x=mix(z.x,W/2,q);z.p.y=mix(z.y,H*.44,q);z.p.grow=mix(1,z.d/2/z.p.R,q);
+  z.bild.style.opacity=z.ein;z.bild.style.transform=`translate(${z.p.x-z.d/2}px,${z.p.y-z.d/2}px) scale(${z.p.R*z.p.grow*2/z.d})`}
 function heben(px){nav.style.translate=px?`0 ${-px}px`:''}
-function steigen(){fall=-1;steig=0;home.classList.remove('faellt');heben(0);balls.forEach(p=>{p.vx=p.vy=p.heat=0;p.grow=p.age=1;p.x=p.hx;p.y=p.hy+H*2});kick()}
-addEventListener('pageshow',e=>{if(e.persisted&&fall>=0){try{sessionStorage.removeItem('von')}catch(e){}steigen()}});
+function steigen(){if(ziel){ziel.bild.remove();ziel.p.mesh.renderOrder=balls.indexOf(ziel.p);ziel=null}fall=-1;steig=0;home.classList.remove('faellt');heben(0);balls.forEach(p=>{p.vx=p.vy=p.heat=0;p.grow=p.age=1;p.x=p.hx;p.y=p.hy+H*2});kick()}
+addEventListener('pageshow',e=>{if(e.persisted&&fall>=0){try{sessionStorage.removeItem('von');sessionStorage.removeItem('raus');sessionStorage.removeItem('kugel')}catch(e){}steigen()}});
 
 /* ---------- Schleife ---------- */
 let last=0,raf=0,clock=0;
@@ -206,7 +224,7 @@ function frame(now){raf=0;if(document.hidden)return;const raw=(now-last)/1000||.
   if(released)for(const p of balls)if(p.age<1){p.age=Math.min(1,p.age+dt/.8);p.grow=out(clamp(p.age));fast=true}
   let lift=0;
   if(fall>=0){fall+=dt;if(fall>.16)for(const p of balls)p.vy+=H*4.6*dt;lift=seg(fall,.24,.84)**2*H*.75;heben(lift);
-    if(fall>.86){try{sessionStorage.setItem('zeit',(clock+40).toFixed(2))}catch(e){}location.href=ALL.url;return}}
+    if(ziel)fliegen();if(fall>(ziel?1.04:.86)){weiter();return}}
   if(steig>=0){steig+=dt;balls.forEach((p,i)=>{const q=out(seg(steig,i*.018,i*.018+.95));p.x=p.hx;p.y=p.hy+(1-q)*H*1.2;p.vx=p.vy=0});lift=(1-out(seg(steig,0,.8)))*H*.35;heben(lift);if(steig>1.5){steig=-1;heben(0)}}
   else if(intro<0||released)for(let i=0;i<4;i++){solve(dt/4);if(st){balls[0].x=st.x;balls[0].y=st.y}}
   const k=Math.exp(-dt*1.7),still=calm.matches?0:1;
@@ -222,14 +240,14 @@ function frame(now){raf=0;if(document.hidden)return;const raw=(now-last)/1000||.
   logo.position.set(0,H/2-ly+lift,0);logo.scale.setScalar(ls);
   logo.rotation.set(.05,.055*Math.sin(clock*.21)*still,0);
   wave.t+=dt;bg.un.W.value.set(wave.x,H-wave.y,wave.t*420,wave.t<2.2?(1-wave.t/2.2)**2:0);if(wave.t<2.2)fast=true;
-  bg.un.R.value.set(W,H);bg.un.B.value.forEach((b,i)=>{const p=balls[i];p?b.set(p.x,H-p.y,p.R*p.grow*(st&&!i?0:1),p.heat):b.set(0,0,0,0)});
+  bg.un.R.value.set(W,H);bg.un.B.value.forEach((b,i)=>{const p=balls[i];p?b.set(p.x,H-p.y,p===ziel?.p?p.R*(1-ziel.q):p.R*p.grow*(st&&!i?0:1),p.heat):b.set(0,0,0,0)});
   draw(st);
   if(!calm.matches||fast||intro>=0||steig>=0)raf=requestAnimationFrame(frame);
 }
 function draw(st){
   balls.forEach((p,i)=>{const one=!i&&st,r=one?st.r:p.R*p.grow;
     p.U.B.value.set(p.x,p.y,Math.max(r,.01),0);p.U.R.value.set(W,H);
-    p.U.Fl.value=one?st.flat:0;p.U.Nm.value=one?seg(intro,2.85,3.15):1;p.U.O.value=one?1:clamp(p.grow*1.6);p.mesh.visible=r>.5;
+    p.U.Fl.value=one?st.flat:0;p.U.Nm.value=one?seg(intro,2.85,3.15):1;p.U.O.value=one?1:p===ziel?.p?+(ziel.ein<1):clamp(p.grow*1.6);p.mesh.visible=r>.5;
     p.el.style.transform=`translate(${p.x-p.R}px,${p.y-p.R}px)`});
   if(!st)disc.value.z=0;
   gl.setRenderTarget(rtBg);gl.render(bg.s,flat);
