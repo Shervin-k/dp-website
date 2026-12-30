@@ -1,0 +1,104 @@
+{
+ "status": "live",
+ "datei": "xatar-doku",
+ "typ": "CreativeWork",
+ "unterzeile": "Die Macher im Interview",
+ "ueberTitel": "Über die Macher",
+ "titel": "Xatar-Doku Interview: Die Macher über Farvah und den Tower",
+ "beschreibung": "Die Macher der ARD-Doku über Xatar bei Deutschrap Plus: der Dreh, die Zeit nach seinem Tod, Farvah und der Goldmann Tower.",
+ "kurz": "Stefan Kauertz, Falk Schacht und Alex Barbian sind die Köpfe hinter der dreiteiligen ARD-Doku über Xatar. Im Interview mit Deutschrap Plus erzählen sie, wie der Tod von Xatar den Dreh veränderte, wer in der Doku zu Wort kommt und wie viel Platz der Goldmann Tower bekommt.",
+ "dauer": 952,
+ "vorschaubild": "bilder/interview/xatar-doku-video.jpg",
+ "themen": [
+  {
+   "zeit": "0:32",
+   "frage": "Wie kam es zur ARD-Doku über Xatar?",
+   "text": "Die Macher erzählen, Xatar sei selbst auf sie zugekommen, weil er eine Doku machen wollte. Zur Vorbereitung drehten sie 2024 in der Elbphilharmonie in Hamburg einen Tag mit einem Interview von Falk Schacht mit ihm. Es blieb der einzige komplette Drehtag. Die Zusage der ARD kam erst 2025.",
+   "teaser": "Ein Drehtag in der Elbphilharmonie",
+   "bild": "bilder/interview/xatar-doku-1.webp",
+   "alt": "Die Macher der Xatar-Doku im Videointerview mit Deutschrap Plus"
+  },
+  {
+   "zeit": "2:29",
+   "frage": "Wurde die Xatar-Doku nach seinem Tod fortgesetzt?",
+   "text": "Die Zusage der ARD und die Nachricht vom Tod von Xatar erreichten das Team am selben Tag. Einer der Macher erzählt, er habe zuerst gedacht, es sei das Ende des Projekts. Dann habe sich Xatars Frau gemeldet und gesagt, die Vision ihres Mannes müsse zu Ende geführt werden. Danach tasteten sie sich an ein neues Konzept heran.",
+   "teaser": "Xatars Frau wollte, dass die Doku bleibt"
+  },
+  {
+   "zeit": "4:54",
+   "frage": "Was sollte die Xatar-Doku ursprünglich zeigen?",
+   "text": "Ursprünglich sollte die Doku nur den bisher unerzählten Teil von Xatars Leben zeigen, den Weg zum Goldmann Tower und dessen Insolvenz. Der Goldraub und der Aufstieg davor waren nicht geplant. Der Tower hätte laut den Machern mindestens eine Stunde eingenommen. Nach Xatars Tod sollten sein engster Kreis und einige Journalisten zu Wort kommen.",
+   "teaser": "Ursprünglich ging es nur um den Tower"
+  },
+  {
+   "zeit": "6:53",
+   "frage": "Gibt es ein posthumes Album von Xatar?",
+   "text": "Im Interview geht es um ein Album, das nach Xatars Tod fertiggestellt wird. Er habe laut den Machern schon viele Tracks aufgenommen, und nun kommen Künstler für Features dazu. Bei einem dieser Termine drehte das Team mit, bei Farid. Dort sprachen Farid und Samy im Studio über den Goldraub.",
+   "teaser": "Ein ungestelltes Gespräch im Studio"
+  },
+  {
+   "zeit": "9:27",
+   "frage": "Was fehlt den Machern der Doku an Xatar am meisten?",
+   "text": "Die Macher erzählen, ihnen fehle vor allem der Mensch Xatar. Ohne ihn hätten sie keinen Ansprechpartner mehr für kritische Fragen. Einer vermisst sein Augenzwinkern und seinen Humor, ein anderer beschreibt ihn als Dynamo, der nie ohne Strom war. Auch deshalb werde bei den Szenen viel gelacht.",
+   "teaser": "Was an Xatar am meisten fehlt"
+  },
+  {
+   "zeit": "12:52",
+   "frage": "Kommt der Goldmann Tower in der Xatar-Doku vor?",
+   "text": "Die Macher erzählen, Goldmann Tower und Insolvenz seien Teil der Doku. Geplant waren 90 Minuten, jetzt dauert sie über zwei Stunden. Der Tower bekommt laut ihnen nur etwa eine halbe Stunde statt einer Stunde. Die Insolvenz sei noch nicht abgeschlossen und dauere noch Jahre.",
+   "teaser": "Der Tower schrumpft auf eine halbe Stunde"
+  }
+ ],
+ "zitat": {
+  "text": "Und jetzt bekommen wir aber mal die anderen Perspektiven.",
+  "nach": 3,
+  "von": "Die Macher der Xatar-Doku"
+ },
+ "kapitel": [
+  [
+   "0:32",
+   "Wie verlief das erste Treffen mit Xatar?"
+  ],
+  [
+   "2:29",
+   "Weiterführung der Doku nach dem Tod"
+  ],
+  [
+   "3:45",
+   "War Farvah von Anfang an eingeplant?"
+  ],
+  [
+   "4:54",
+   "Die Doku im Ursprungs-Entwurf"
+  ],
+  [
+   "6:53",
+   "Das posthume Album"
+  ],
+  [
+   "9:27",
+   "Was fehlt euch an Xatar am meisten?"
+  ],
+  [
+   "11:48",
+   "Was beeindruckt euch an Farvah?"
+  ],
+  [
+   "12:52",
+   "Goldmann Tower und Insolvenz"
+  ],
+  [
+   "14:52",
+   "Was würde Xatar bei der Premiere sagen?"
+  ]
+ ],
+ "ueber": "Stefan Kauertz ist Regisseur der dreiteiligen ARD-Doku „Xatar – Ein Leben ist nicht genug“. Falk Schacht und Alex Barbian sind Autoren und Szene-Experten des Projekts.",
+ "punkte": [
+  "ARD-Zusage und Xatars Tod am selben Tag",
+  "Nur ein kompletter Drehtag mit Xatar",
+  "Farvah und enger Kreis erzählen die Geschichte",
+  "Goldmann Tower bekommt nur etwa eine halbe Stunde",
+  "Posthumes Album wird fertiggestellt",
+  "Was Xatar bei der Premiere gesagt hätte"
+ ]
+}

@@ -57,7 +57,7 @@ for(const [slug,t] of Object.entries(texte)){
   const zeit=z=>`<a class="zeit" target="_blank" rel="noopener" data-t="${sek(z)}" href="${sprung(z)}"`;
   const org={'@type':'Organization','@id':URL_+'#organisation',name:'Deutschrap Plus',url:URL_,sameAs:[...kanaele.matchAll(/href="([^"]+)"/g)].map(m=>m[1])};
   const kap=t.kapitel.map(([z,n],i)=>({'@type':'Clip',name:n,startOffset:sek(z),endOffset:t.kapitel[i+1]?sek(t.kapitel[i+1][0]):t.dauer,url:`${seite}?t=${sek(z)}`}));
-  const gemeinsam={'@id':seite+'#interview',name:t.titel,description:t.beschreibung,inLanguage:'de',about:{'@type':'Person',name:g.name},publisher:{'@id':org['@id']}};
+  const gemeinsam={'@id':seite+'#interview',name:t.titel,description:t.beschreibung,inLanguage:'de',about:{'@type':t.typ||'Person',name:g.name},publisher:{'@id':org['@id']}};
   const daten={'@context':'https://schema.org','@graph':[org,
     {'@type':'BreadcrumbList',itemListElement:[['Deutschrap Plus',URL_],['Alle Interviews',URL_+'interviews.html'],[g.name,seite]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))},
     yt?{'@type':'VideoObject',...gemeinsam,thumbnailUrl:[URL_+t.vorschaubild],uploadDate:g.datum+'T12:00:00+01:00',duration:iso(t.dauer),embedUrl:'https://www.youtube-nocookie.com/embed/'+yt,hasPart:kap}
@@ -66,7 +66,7 @@ for(const [slug,t] of Object.entries(texte)){
   const knoepfe=[yt&&knopf('gelb',g.youtube,'YouTube','Auf YouTube ansehen'),sp&&knopf(yt?'':'gelb',sp+(ab?'?t='+ab:''),'Podcast','Auf Spotify anhören')].filter(Boolean).join('\n');
   const bild=(f,alt)=>{const [w,h]=bildmass(f);return `<img src="../${f}" alt="${e(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
   const kugel=(v,stil)=>{const eigen=Object.entries(texte).find(([s])=>s===v.slug),fremd=!eigen;
-    return `<li style="${stil}"><a href="${eigen?eigen[1].datei+'.html':e(interviewLink(v))}"${fremd?' target="_blank" rel="noopener"':''} aria-label="Interview mit ${e(v.name)}"><img src="../${v.foto}" alt="" width="512" height="512" loading="lazy" decoding="async"><span style="--n:${Math.max(7,v.name.length)}">${e(v.name)}</span></a></li>`};
+    return `<li style="${stil}"><a href="${eigen?eigen[1].datei+'.html':e(interviewLink(v))}"${fremd?' target="_blank" rel="noopener"':''} aria-label="${e(v.label||'Interview mit '+v.name)}"><img src="../${v.foto}" alt="" width="512" height="512" loading="lazy" decoding="sync"><span style="--n:${Math.max(7,v.name.length)}">${e(v.name)}</span></a></li>`};
   const gaeste=nachbarn(slug),[hy,wy]=[HANDY.hoch,BREIT.hoch];
   const stil=i=>[HANDY,BREIT].map((l,k)=>{const o=l.orte[i],p='hb'[k];return `--${p}x:${o.x};--${p}y:${o.y};--${p}d:${o.d}`}).join(';')+`;--i:${i}`;
   const alle=`<li style="${stil(0)}"><a class="alle" href="../interviews.html">${rillen(1.4,27,8)}<span>Alle<br>Interviews</span></a></li>`;
@@ -105,7 +105,7 @@ ${muster?'<meta name="robots" content="noindex">':'<meta name="robots" content="
 <article>
 <section class="buehne">
 <div class="vorn">
-<h1><span style="--n:${namensmass(g.name)}">${e(g.name)}</span> <small>im Interview</small></h1>
+<h1><span style="--n:${namensmass(g.name)}">${e(g.name)}</span> <small>${e(t.unterzeile||'im Interview')}</small></h1>
 <p class="wann"><time datetime="${g.datum}">${tag(g.datum)}</time><span>${min} Minuten</span></p>
 <p class="kurz">${e(t.kurz)}</p>
 <div class="knoepfe">
@@ -132,9 +132,9 @@ ${t.themen.map((k,i)=>`<section>
 <h2>${titel(k.frage)}</h2>
 <p>${e(k.text)}</p>
 ${zeit(k.zeit)}>${PLAY}<span>${e(k.teaser)}</span><b>${k.zeit}</b></a>${k.bild?`\n<figure>${bild(k.bild,k.alt)}</figure>`:''}
-</section>${t.zitat&&t.zitat.nach===i+1?`\n<blockquote><p><span>„${e(t.zitat.text)}“</span></p><cite>${e(g.name)}</cite></blockquote>`:''}`).join('\n')}
+</section>${t.zitat&&t.zitat.nach===i+1?`\n<blockquote><p><span>„${e(t.zitat.text)}“</span></p><cite>${e(t.zitat.von||g.name)}</cite></blockquote>`:''}`).join('\n')}
 <section class="ueber">
-<h2>Über ${e(g.name)}</h2>
+<h2>${e(t.ueberTitel||'Über '+g.name)}</h2>
 <p>${e(t.ueber)}</p>
 <h3>Themen im Interview</h3>
 <ul>

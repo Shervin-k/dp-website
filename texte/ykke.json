@@ -1,126 +1,121 @@
 {
  "status": "live",
  "datei": "yung-kafa-kuecuek-efendi",
- "titel": "Yung Kafa & Kücük Efendi Interview: TikTok, Industry Plants",
- "beschreibung": "YKKE bei Deutschrap Plus: Yung Kafa & Kücük Efendi über TikTok, Industry Plants, YouTuber als Rapper und die Zukunft deutscher Musik.",
- "kurz": "YKKE sind das anonyme Rap-Duo Yung Kafa & Kücük Efendi und sprechen bei Deutschrap Plus über Kunst, Werte und die Szene. Sie nennen TikTok eine Katastrophe, kritisieren Industry Plants und YouTuber, die Rapper werden, und äußern sich skeptisch zur Zukunft deutscher Musik. Zum Schluss geht es um ihre Verbindung zu ihren Hörern.",
- "dauer": 2739,
+ "typ": "MusicGroup",
+ "titel": "Yung Kafa & Kücük Efendi Interview: Masken, Oper, Tour",
+ "beschreibung": "YKKE (Yung Kafa & Kücük Efendi) bei Deutschrap Plus: erste Tour, Masken, Shindy, Staatsoper Stuttgart, Album „I Want to Believe“.",
+ "kurz": "YKKE sind das anonyme Rapduo Yung Kafa & Kücük Efendi und sind zum dritten Mal bei Deutschrap Plus. Diesmal geht es um ihre erste Tour. Sie erzählen, wie es zu den Masken kam, wie das Konzert in der Staatsoper Stuttgart war und warum die „Circo Luminis“-Tour verschoben wurde. Außerdem geht es um Shindy, Ufo361 und das Album „I Want to Believe“.",
+ "dauer": 3848,
  "vorschaubild": "bilder/interview/yung-kafa-kuecuek-efendi-video.jpg",
  "themen": [
   {
-   "zeit": "8:37",
-   "frage": "Was halten YKKE von TikTok?",
-   "text": "YKKE nennen TikTok eine Katastrophe. Sie sagen, die Plattform schade der Aufmerksamkeitsspanne und der Prüfung von Informationen, und der Suchtfaktor sei besonders für 13- bis 14-Jährige hoch. Kunst solle mehr wert sein als 10 oder 15 Sekunden, deshalb leide Musik darunter. Einer von ihnen sagt, er nutze TikTok kaum, ein eigener Auftritt dort stehe noch aus.",
-   "teaser": "Warum YKKE TikTok eine Katastrophe nennen"
+   "zeit": "7:45",
+   "frage": "Wie ist das Verhältnis von YKKE zu Shindy?",
+   "text": "YKKE erzählen, Shindy sei beim Münchner Konzert zu Besuch gewesen. Man sei schon länger connected gewesen und zuletzt gemeinsam im Studio. Nach dem Konzert hätten sie noch lange gesessen, gechillt und geredet. Shindy lebe in München, und sie respektieren ihn sehr. Besonderes sei dabei nicht passiert, sagen sie.",
+   "teaser": "Shindy beim München-Konzert im Backstage"
   },
   {
-   "zeit": "12:24",
-   "frage": "Wie haben YKKE ihren Durchbruch geschafft?",
-   "text": "YKKE erzählen, sie hätten es als Newcomer nicht schwer gehabt. Sie hätten ihre Musik auf Soundcloud hochgeladen, nicht beworben und anfangs nur selbst gehört. Der erste Hit sei ohne Video und ohne ihre Figuren entstanden, die Videos hätten sie selbst geschnitten. Sie grenzen sich von Rappern ab, die nur durch 15-Sekunden-Clips bekannt sind.",
-   "teaser": "Ohne Werbung, ohne Video, nur Soundcloud"
+   "zeit": "12:05",
+   "frage": "Wie kam es bei YKKE zu den Masken?",
+   "text": "YKKE erzählen, ein Hologramm sei als Bühnenform lange im Gespräch gewesen. Es habe ihnen aber die emotionale Interaktivität gefehlt, sie hätten live selbst auf die Bühne treten wollen. Am Ende seien es Masken geworden, wie ihre Figuren. Die Diamantenmaske sei von einem 3D-Cover mit Diamanten im Gesicht inspiriert.",
+   "teaser": "Kein Hologramm: Warum Masken?",
+   "bild": "bilder/interview/yung-kafa-kuecuek-efendi-1.webp",
+   "alt": "YKKE im Videointerview mit Deutschrap Plus"
   },
   {
-   "zeit": "17:33",
-   "frage": "Was sind Industry Plants im Deutschrap?",
-   "text": "Im Interview geht es um sogenannte Industry Plants. YKKE sagen, im Musikgeschäft würden Künstler teils am Reißbrett gebaut, mit Songwritern und Produzenten im Hintergrund. Sie behaupten außerdem, bei manchen sehr erfolgreichen Künstlern seien Streams gekauft worden. Solche Karrieren hätten ihre Berechtigung, man müsse sie nicht canceln, aber sie wünschten sich mehr Einblick in die Realität dahinter.",
-   "teaser": "Industry Plants: Künstler vom Reißbrett"
+   "zeit": "16:45",
+   "frage": "Wie war das YKKE-Konzert in der Staatsoper Stuttgart?",
+   "text": "YKKE erzählen von ihrem Auftritt am zweiten Weihnachtstag in der Staatsoper Stuttgart. Das historische Haus sei eine Ehre gewesen. In den ersten Reihen hätten viele Ältere und Familien gesessen. Die Crowd sei trotzdem abgegangen. Ein Rapkonzert mit eigenem Vibe sei in Opernhäusern ungewöhnlich, dort gebe es meist Orchester oder Unplugged-Sets.",
+   "teaser": "Turn-up in der Oper an Weihnachten"
   },
   {
-   "zeit": "21:16",
-   "frage": "Warum werden immer mehr YouTuber Rapper?",
-   "text": "YKKE kritisieren, dass immer mehr YouTuber und Influencer Rapper, Modemacher oder Künstler sein wollen. Wer Fame mitbringe, dem werde der Zugang leichter gemacht, während Leute, die täglich an ihrem Handwerk arbeiten, verdrängt würden. Ihr Rat an YouTuber: Bleibt auf eurer Plattform und macht dort euer Ding. Sie selbst hätten Glück gehabt, sich künstlerisch zu etablieren.",
-   "teaser": "Bleibt Influencer, werdet nicht alle Rapper"
+   "zeit": "25:40",
+   "frage": "Warum wurde die Circo-Luminis-Tour von YKKE verschoben?",
+   "text": "YKKE erzählen, dass die „Circo Luminis“-Tour im April und Mai 2025 nicht stattfinden könne. Einer der beiden lebe im Ausland und könne aktuell nicht nach Deutschland einreisen, es seien Dinge zu klären. Man wolle auf Nummer sicher gehen und plane die Tour für Januar 2026.",
+   "teaser": "Warum die Tour auf 2026 verschoben wird"
   },
   {
-   "zeit": "31:04",
-   "frage": "Hat deutsche Musik noch eine Zukunft?",
-   "text": "YKKE glauben nicht, dass deutsche Musik wieder so international wirkt wie früher. Sie nennen Nena, Rammstein und Falco als Beispiele, heute gebe es solche Referenzen kaum noch. Deutscher Rap und Pop würden weiter funktionieren, aber nicht auf diesem Niveau. Als Gründe nennen sie die schnelllebige Zeit, das Kopieren von Trends aus den USA und die Hörerschaft.",
-   "teaser": "Nena, Rammstein, Falco: Was fehlt heute?"
+   "zeit": "46:27",
+   "frage": "Warum machen YKKE so aufwendige Musikvideos?",
+   "text": "YKKE erzählen, sie agierten nicht nach Nachfrage oder Feedback. Sie produzierten das, was sie geil finden, und steckten so viel Mühe hinein, dass es auch in 20 Jahren noch entdeckt werden könne. Sie nennen das den „Life-after-death-Move“. Ein Beispiel im Gespräch ist „Schwimmen in Geld“ mit Schneeräumer-Disco und Backflip.",
+   "teaser": "Videos, die auch in 20 Jahren zählen"
   },
   {
-   "zeit": "39:23",
-   "frage": "Warum vergleichen YKKE Mainstream mit Cheeseburgern?",
-   "text": "YKKE vergleichen Mainstream-Songs mit dem Cheeseburger von McDonald's. Der habe seine Berechtigung, weil viele Leute ihn essen wollen. Das Problem sei, wenn nur noch der Cheeseburger auf jeder Speisekarte steht und Anspruchsvolles verdrängt wird. Man solle Kunst machen, auf die man in 20 oder 50 Jahren zurückblicken kann, statt nur Likes und Klicks abzugreifen.",
-   "teaser": "Cheeseburger für alle, aber nicht nur"
+   "zeit": "55:15",
+   "frage": "Haben YKKE Fans in der Türkei?",
+   "text": "YKKE erzählen, ihr Album heiße „I Want to Believe“ und weitere Singles würden folgen. Sie hätten mit mehreren türkischen Künstlern gearbeitet, zuletzt mit Motive. Schon seit dem Karrierebeginn wüssten sie von Fans in der Türkei. Erstmals aufgetreten seien sie dort bei einer Release-Party in Istanbul.",
+   "teaser": "Erster Auftritt in Istanbul"
   }
  ],
  "zitat": {
-  "text": "Wir fühlen uns jeden Tag noch wie Newcomer, weil wir einfach ambitionierte junge Männer sind.",
+  "text": "Wir probieren unser Licht in die Welt zu scheinen, mittels der Kunst und mittels der Mucke, die wir machen.",
   "nach": 2
  },
  "kapitel": [
   [
-   "1:15",
-   "Selbstbild: An sich glauben"
+   "1:00",
+   "Gespräche über die erste Tour"
   ],
   [
-   "3:18",
-   "Werte und Geld"
+   "7:45",
+   "Shindy im Backstage"
   ],
   [
-   "5:16",
-   "Missverstandene Texte"
+   "12:05",
+   "Wie kam es zu den Masken?"
   ],
   [
-   "7:08",
-   "Kunst, Kultur und Inspiration"
+   "16:45",
+   "Staatsoper Stuttgart an Weihnachten"
   ],
   [
-   "8:37",
-   "TikTok und seine Folgen"
+   "21:35",
+   "Unfall mit den Masken"
   ],
   [
-   "12:24",
-   "Newcomer damals und heute"
+   "22:15",
+   "Members-Only-CD"
   ],
   [
-   "17:33",
-   "Industry Plants im Deutschrap"
+   "25:40",
+   "„Circo Luminis Tour“ verschoben"
   ],
   [
-   "21:16",
-   "YouTuber und Influencer als Rapper"
+   "33:28",
+   "„Wo bist du Real / I Want to Believe“"
   ],
   [
-   "25:03",
-   "Mode: Merch oder High Fashion?"
+   "39:25",
+   "Klangteaser und Sounddesign"
   ],
   [
-   "28:29",
-   "Ecken und Kanten statt Diplomatie"
+   "46:27",
+   "Musikvideos wie „Schwimmen in Geld“"
   ],
   [
-   "30:25",
-   "Zukunft von Deutschrap"
+   "52:45",
+   "Das Ufo361-Feature"
   ],
   [
-   "31:04",
-   "Nena, Rammstein, Falco"
+   "55:15",
+   "Album und türkische Künstler"
   ],
   [
-   "33:34",
-   "Hörerschaft und Streaming-Algorithmen"
+   "1:02:10",
+   "Apache im Musikvideo"
   ],
   [
-   "36:58",
-   "Streaming, Web3 und Plattformen"
-  ],
-  [
-   "39:23",
-   "Cheeseburger und Kultur-Anspruch"
-  ],
-  [
-   "41:54",
-   "Wertschätzung und Hörer-Bindung"
+   "1:02:45",
+   "Ausblick für die Fans"
   ]
  ],
- "ueber": "Yung Kafa & Kücük Efendi sind ein anonymes Rap-Duo, das mit Grafikern und Designern eine eigene Cartoon-Traumwelt entwirft. Bekannt wurden sie 2017 mit „Diamonds“, es folgten die Mixtapes „U-Boot“ (2019) und „Dickicht“ (2020) und Anfang 2021 das Doppelalbum „Yin Und Yang“ mit Features von Xatar, SSIO, Celo & Abdi und Dardan. Im März 2023 erschien ihr Debütalbum „Chef“.",
+ "ueber": "Yung Kafa & Kücük Efendi sind ein anonymes Rapduo, das mit Grafikern und Designern eine eigene Cartoon-Traumwelt aufgebaut hat. 2017 wurden sie mit dem Hit „Diamonds“ bekannt. Es folgten die Mixtapes „U-Boot“ (2019) und „Dickicht“ (2020) und 2021 das Doppelalbum „Yin und Yang“ mit Features von Xatar, SSIO, Celo & Abdi und Dardan.",
  "punkte": [
-  "Starkes Selbstbild ohne falsche Bescheidenheit",
-  "TikTok halten sie für eine Katastrophe",
-  "Durchbruch über Soundcloud ohne Werbung",
-  "Kritik an Industry Plants und Influencer-Rappern",
-  "Skepsis zur Zukunft deutscher Musik",
-  "Cheeseburger-Vergleich für Mainstream und Anspruch"
+  "Dritter Auftritt bei Deutschrap Plus",
+  "Masken statt Hologramm auf der Bühne",
+  "Staatsoper Stuttgart am zweiten Weihnachtstag",
+  "Circo-Luminis-Tour auf Januar 2026 verschoben",
+  "Aufwendige Videos, die auch in 20 Jahren wirken",
+  "Songs mit türkischen Künstlern"
  ]
 }

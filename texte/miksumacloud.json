@@ -1,0 +1,121 @@
+{
+ "status": "live",
+ "datei": "miksu-macloud",
+ "typ": "MusicGroup",
+ "titel": "Miksu / Macloud Interview: Studio, drittes Album, EM-Song",
+ "beschreibung": "Miksu / Macloud bei Deutschrap Plus: ihr neues Studio in Berlin, ein mögliches drittes Album, der Weg zum Artist und der EM-Song mit Mark Forster.",
+ "kurz": "Miksu und Macloud sind ein Produzenten-Duo und treten inzwischen auch selbst als Artists auf. Im Interview mit Deutschrap Plus sprechen sie über ihr neues Studio in Berlin, ihren Weg ins Rampenlicht, ein mögliches drittes Album und den EM-Song mit Mark Forster.",
+ "dauer": 3280,
+ "vorschaubild": "bilder/interview/miksu-macloud-video.jpg",
+ "themen": [
+  {
+   "zeit": "1:40",
+   "frage": "Wo ist das Studio von Miksu und Macloud?",
+   "text": "Miksu und Macloud erzählen, ihr neues Studio liege in Kreuzberg in Berlin. Der Mietvertrag begann vor etwa zwei Jahren, davor suchten sie rund anderthalb bis zwei Jahre. Sie achteten auf Tageslicht, weil Kellerstudios sie über die Jahre zermürbt hätten. Vorher pendelten sie viel aus Essen.",
+   "teaser": "Studio mit Tageslicht statt Keller"
+  },
+  {
+   "zeit": "8:01",
+   "frage": "Warum sind Miksu und Macloud auch als Artists aufgetreten?",
+   "text": "Miksu und Macloud erzählen, der Schritt sei ein natürlicher Prozess gewesen. Sie hätten viele Künstler früh begleitet und bei Covern, Videos und der Singleauswahl mitgedacht. Dabei sei Vertrauen entstanden, und sie wollten es selbst machen. Die Single „XXL“ entstand mit Jamule, Luciano und Summer Cem.",
+   "teaser": "Vom Beat im Hintergrund auf das Cover",
+   "bild": "bilder/interview/miksu-macloud-1.webp",
+   "alt": "Miksu und Macloud im Videointerview mit Deutschrap Plus"
+  },
+  {
+   "zeit": "15:06",
+   "frage": "Kommt ein drittes Album von Miksu und Macloud?",
+   "text": "Miksu und Macloud erzählen, sie hätten mehrmals überlegt, ob sich ein Album noch lohnt. Kommerziell wären wohl Singles sinnvoller, sie arbeiten aber gern konzeptionell an EP oder Album. Auf die Frage nach einem dritten Album antworten sie, es komme auf jeden Fall etwas. Sie arbeiten schon daran.",
+   "teaser": "Kommt ein drittes Album? Sie arbeiten daran"
+  },
+  {
+   "zeit": "22:38",
+   "frage": "Welcher Song von Miksu und Macloud ist am erfolgreichsten?",
+   "text": "Auf die Frage nach ihrem erfolgreichsten Song nennen Miksu und Macloud „Sehnsucht“ und „Nachts wach“. Bei „Nachts wach“ zählten Original und Bootleg zusammen noch mehr, sagen sie. Beide Songs seien viel größer geworden, als sie sich bei den Singles je vorstellen konnten.",
+   "teaser": "Zwei Songs größer als gedacht",
+   "bild": "bilder/interview/miksu-macloud-2.webp",
+   "alt": "Miksu und Macloud im Gespräch mit Deutschrap Plus"
+  },
+  {
+   "zeit": "47:02",
+   "frage": "Wie entstand der EM-Song „Wenn du mich rufst“ von Mark Forster?",
+   "text": "Miksu und Macloud erzählen, Mark Forster habe sie wegen des EM-Songs „Wenn du mich rufst“ kontaktiert. Weil man solche Turniersongs noch aus der Jugend kenne, hätten sie es versuchen wollen. Der Song solle nachdenklicher sein und Zusammenhalt betonen. Außerdem nahmen sie ein Orchester auf, das sei eine neue Produktionserfahrung gewesen.",
+   "teaser": "Orchester statt Partyhymne: Der EM-Song"
+  }
+ ],
+ "zitat": {
+  "text": "Alles ist ja viel größer geworden, als wir gedacht hätten.",
+  "nach": 4
+ },
+ "kapitel": [
+  [
+   "1:40",
+   "Neues Studio in Berlin"
+  ],
+  [
+   "3:50",
+   "Vorteile als Produzenten-Duo"
+  ],
+  [
+   "8:01",
+   "Miksu / Macloud als Artist"
+  ],
+  [
+   "15:06",
+   "Kommt ein drittes Album?"
+  ],
+  [
+   "17:49",
+   "Weniger Output in den letzten Jahren"
+  ],
+  [
+   "20:50",
+   "Der Wendepunkt der Karriere"
+  ],
+  [
+   "22:38",
+   "Was ist euer erfolgreichster Song?"
+  ],
+  [
+   "23:41",
+   "Song mit Miksu / Macloud gewinnen"
+  ],
+  [
+   "30:52",
+   "Welcher große Artist fehlt noch?"
+  ],
+  [
+   "34:26",
+   "Zukunftspläne und mögliche Pause"
+  ],
+  [
+   "37:41",
+   "Umgang mit schwierigen Artists im Studio"
+  ],
+  [
+   "39:50",
+   "Überraschende Song-Erfolge"
+  ],
+  [
+   "45:32",
+   "Song unter den Erwartungen"
+  ],
+  [
+   "47:02",
+   "EM-Song mit Mark Forster"
+  ],
+  [
+   "50:59",
+   "Kommt ein WM-Song mit Rappern?"
+  ]
+ ],
+ "ueber": "Miksu und Macloud sind ein Produzenten-Duo aus Essen, das heute in Berlin arbeitet. Sie produzierten für Rapper wie Summer Cem, t-low und Capital Bra und wurden unter anderem mit „Sehnsucht“ und „Nachts wach“ bekannt. Als Artists veröffentlichten sie die Alben „Futura“ (2021) und „Teil vom Ganzen“ (2023).",
+ "punkte": [
+  "Neues Studio in Kreuzberg mit Tageslicht",
+  "Vom Produzenten zum eigenen Artist-Projekt",
+  "Arbeit an einem dritten Album",
+  "Weniger Output wegen des Studiobaus",
+  "„Sehnsucht“ und „Nachts wach“ größer als gedacht",
+  "EM-Song mit Mark Forster mit Orchester"
+ ]
+}

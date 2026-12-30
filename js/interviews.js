@@ -19,9 +19,11 @@ const breite=t=>{messer.font='800 100px Archivo, Arial, sans-serif';return messe
 let heimkehr='';try{heimkehr=JSON.parse(sessionStorage.getItem('heim')).slug}catch(e){}
 const kugeln=GAESTE.map((g,i)=>{
   const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
-  a.href=interviewLink(g);const eigen=!/^http/.test(interviewLink(g));if(!eigen){a.target='_blank';a.rel='noopener'}a.draggable=false;a.setAttribute('aria-label','Interview mit '+g.name);
+  a.href=interviewLink(g);const eigen=!/^http/.test(interviewLink(g));if(!eigen){a.target='_blank';a.rel='noopener'}a.draggable=false;a.setAttribute('aria-label',g.label||'Interview mit '+g.name);
   const ohneFoto=()=>{li.className='ohne';s.textContent='';woerter(g.name).forEach(t=>{const w=document.createElement('b');w.textContent=t;s.append(w,' ')});a.style.backgroundImage=rillen(i*1.7,'#8b7dff',30,7)};
-  if(g.foto){const b=new Image();b.alt='';b.decoding=g.slug===heimkehr?'sync':'async';b.draggable=false;b.onerror=()=>{b.remove();ohneFoto()};b.src=g.foto;a.append(b)}else ohneFoto();
+  if(g.foto){const b=new Image();b.alt='';b.decoding='sync';b.draggable=false;b.onerror=()=>{b.remove();ohneFoto()};b.src=g.foto;
+    // Erst entpacken, dann einsetzen: Mit decoding=async bleibt in Chrome sonst ab und zu eine Kugel leer
+    if(g.slug===heimkehr)a.append(b);else b.decode().then(()=>a.prepend(b),()=>{if(b.naturalWidth)a.prepend(b)})}else ohneFoto();
   if(!s.firstChild)s.textContent=g.name;a.append(s);li.append(a);li.id=g.slug;wabe.append(li);
   const p={g,li,a,s,i,x:0,y:0,tx:0,ty:0,ox:0,oy:0,vx:0,vy:0,zoom:1,da:1,ziel:1,ph:i*2.4,regen:null};griff(p);if(eigen)oeffnen(p);return p});
 const platten=[];
