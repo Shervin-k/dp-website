@@ -115,7 +115,7 @@ cite{display:block;margin-top:16px;font-style:normal;font-weight:700;color:#c3ca
   .weiter li{left:calc(var(--hx)*1%);top:calc(var(--hy)*1%);width:calc(var(--hd)*1%)}
 }
 @media(max-width:560px){
-  .interview h2{font-size:min(24px,6.300vw)}.interview .kanaele h2{font-size:20px}.kurz{margin:14px 0 20px}
+  .interview h2{font-size:min(24px,5.700vw)}.interview .kanaele h2{font-size:20px}.kurz{margin:14px 0 20px}
   .interview header img{width:min(158px,42vw)}.zurueck{font-size:14px;gap:8px;white-space:nowrap}
   .knoepfe .knopf{flex:1 1 100%}
   .kanaele a{flex-direction:column;gap:5px;font-size:12.500px;font-stretch:104%;min-height:62px}

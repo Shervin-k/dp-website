@@ -1,0 +1,98 @@
+{
+ "status": "live",
+ "datei": "bozza",
+ "titel": "Bozza Interview: Zypern, Techno, Casino-Streams",
+ "beschreibung": "Bozza im Deutschrap Plus Podcast: Er spricht über sein Leben auf Zypern, Techno, Casino-Streams, Svenni's Späti mit Sido und Songwriting.",
+ "kurz": "Bozza ist ein Rapper und Songwriter aus Hamburg und spricht bei Deutschrap Plus über sein Leben auf Zypern und seine vielen Projekte neben dem Rap. Er erzählt vom Technoprojekt Belladonna, von Casino-Streams und vom verkauften Späti. Dazu geht es um Songwriting für Shirin David und Gzuz.",
+ "dauer": 2641,
+ "vorschaubild": "bilder/interview/bozza-video.jpg",
+ "themen": [
+  {
+   "zeit": "0:25",
+   "frage": "Warum lebt Bozza auf Zypern?",
+   "text": "Bozza erzählt, er lebe inzwischen auf Zypern, auch mit Wohnsitz. Er wohne ruhig und zurückgezogen und gehe kaum aus. Das Haus, das er sich geholt habe, sei zu groß, deshalb wolle er sich verkleinern und verhandle gerade über ein neues. Deutschland habe ihm in den letzten Jahren immer weniger gefallen.",
+   "teaser": "Warum Bozza nach Zypern zog"
+  },
+  {
+   "zeit": "7:20",
+   "frage": "Was ist das Technoprojekt Belladonna von Bozza?",
+   "text": "Bozza erzählt, „Belladonna“ sei ein Technoprojekt mit seinem Bruder Nico. Es stecke noch in den Kinderschuhen, polarisiere aber schon. Für den Einstieg hätten die beiden in Deutschland alles aufgegeben, seien nach Ibiza gezogen und hätten dort geübt. Das letzte Release werde laut Bozza weltweit von Top-DJs gespielt.",
+   "teaser": "Von Rap zu Melodic Techno",
+   "bild": "bilder/interview/bozza-1.webp",
+   "alt": "Bozza im Videointerview mit Deutschrap Plus"
+  },
+  {
+   "zeit": "16:30",
+   "frage": "Was macht Bozza in seinen Casino-Streams?",
+   "text": "Bozza erzählt, er streame Casino-Spiele, die Zuschauer spielten nicht mit, es sei reines Entertainment. Er nennt Glücksspiel ein Konsummittel wie Trinken oder Rauchen, bei dem man aufpassen müsse. Die Konditionen seien je nach Anbieter individuell. Einmal habe er sich bewusst gezügelt und früher ausgezahlt als geplant. Wer mit viel Geld hantiere, verliere schnell den Bezug dazu.",
+   "teaser": "Zocken als Entertainment, mit Warnung"
+  },
+  {
+   "zeit": "23:37",
+   "frage": "Gehört Bozza noch Svenni's Späti in Berlin?",
+   "text": "Bozza erzählt, er habe seinen Anteil an „Svenni's Späti“ in Berlin verkauft, weil er seit Langem nicht mehr in Deutschland aktiv sei. Gegenüber den anderen Beteiligten hätte er es nicht fair gefunden, nichts beizutragen. Beim Aufbau habe ihm ein Freund aus Berlin geholfen, der schon mehrere Spätis hatte. Ob Sido noch beteiligt ist, wisse er nicht sicher, er denke es aber.",
+   "teaser": "Warum Bozza seinen Späti verkaufte",
+   "bild": "bilder/interview/bozza-2.webp",
+   "alt": "Bozza im Gespräch mit Deutschrap Plus"
+  },
+  {
+   "zeit": "29:43",
+   "frage": "Für welche Rapper hat Bozza Songs geschrieben?",
+   "text": "Bozza erzählt zum Songwriting für Shirin David, Gzuz und andere, er schreibe heute nur noch für gute Freunde oder große Projekte, die er selbst feiere. Er trenne zwischen Ghostwriting und Songwriting und sehe sich als Songwriter. Meist sitze man gemeinsam im Studio und werfe sich Zeile für Zeile zu. Die Anteile würden normal nach Text, Produktion und Toplines aufgeteilt.",
+   "teaser": "Zeile für Zeile gemeinsam im Studio"
+  },
+  {
+   "zeit": "39:30",
+   "frage": "Wann kommt neue Musik von Bozza?",
+   "text": "Bozza sagt, ein Song mit 1986zig komme bald, danach müssten sich die Leute gedulden. 2025 komme definitiv mehr, er habe „unmenschlich viel“ fertig. Mit dem letzten Release habe er sich verlaufen und stehe nicht dahinter, deshalb wolle er sich Zeit lassen und „deeper“ werden. Rap-Auftritte plane er erstmal nicht, höchstens eine Casinotour.",
+   "teaser": "Neue Musik kommt, aber mit Geduld"
+  }
+ ],
+ "zitat": {
+  "text": "Hier nimmt man das Leben bisschen auf die leichte Schulter, bisschen locker.",
+  "nach": 1
+ },
+ "kapitel": [
+  [
+   "0:25",
+   "Leben auf Zypern"
+  ],
+  [
+   "7:20",
+   "Techno-Produzent mit Belladonna"
+  ],
+  [
+   "16:30",
+   "Casino-Streams"
+  ],
+  [
+   "23:37",
+   "Svenni's Späti mit Sido"
+  ],
+  [
+   "29:43",
+   "Songwriting für Shirin David, Gzuz & Co."
+  ],
+  [
+   "37:47",
+   "Gzuz und die 187 Strassenbande"
+  ],
+  [
+   "39:30",
+   "Neue Musik von Bozza"
+  ],
+  [
+   "41:35",
+   "Der Lego-Todesstern"
+  ]
+ ],
+ "ueber": "Bozza, bürgerlich Bojan Ivetic, ist ein Rapper und Songwriter aus Hamburg, dessen Eltern aus dem bosnischen Zenica stammen. Bekannt wurde er durch das Tape „Hühnchen & Bier“ mit Maxwell, sein erstes Album „Thriller“ erschien 2018. Als Songwriter war er unter anderem an „90-60-111“ von Shirin David beteiligt, 2020 holte ihn Sido als erstes Signing zu Def Jam Germany.",
+ "punkte": [
+  "Wohnsitz auf Zypern, Haus soll kleiner werden",
+  "Technoprojekt Belladonna mit seinem Bruder",
+  "Casino-Streams als reines Entertainment",
+  "Anteil am Svenni's Späti verkauft",
+  "Songwriter, aber kein Ghostwriter",
+  "Neue Musik kommt, aber mit Geduld"
+ ]
+}

@@ -17,7 +17,13 @@ function rillen(seed,von,anzahl,welle=3.2){let d='';for(let k=0;k<anzahl;k++){co
 // Kurze Woerter mit Bindestrich in Ueberschriften nicht trennen
 const titel=t=>e(t).replace(/[^\s]{1,12}-[^\s]{1,9}(?=\s|$)/g,'<span>$&</span>');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500Z"/></svg>';
-const bildmass=f=>{const b=fs.readFileSync(f);let i=2;while(i<b.length){const m=b[i+1],l=b.readUInt16BE(i+2);if(m>=0xc0&&m<=0xc3)return[b.readUInt16BE(i+7),b.readUInt16BE(i+5)];i+=2+l}return[1,1]};
+// Breite des Namens in der Titelschrift (gemessen, in em), damit er in jeder Groesse ins Bild passt.
+// Kurze Namen stehen in einer Zeile, lange in zwei moeglichst gleich breiten.
+const BREITEN=[['MWmw',1.2],['&',1.1],['AGHKNOQUXÄÖÜ',1],['BCDEPRSVZÇ',.9],['sz1',.7],['frt',.5],['I-.',.4],['ijl ',.3]];
+const breite=s=>[...s].reduce((n,z)=>n+(BREITEN.find(([b])=>b.includes(z))?.[1]??.8),0);
+const namensmass=name=>{const w=name.split(' ');const zeilen=name.length<10||w.length<2?[breite(name)]:w.slice(1).map((_,i)=>Math.max(breite(w.slice(0,i+1).join(' ')),breite(w.slice(i+1).join(' '))));return Math.max(4.8,Math.min(...zeilen)*1.31).toFixed(1)};
+// Bildmasse aus WebP oder JPG lesen, damit beim Laden nichts springt
+const bildmass=f=>{const b=fs.readFileSync(f);if(b.toString('latin1',8,16)==='WEBPVP8 ')return[b.readUInt16LE(26)&16383,b.readUInt16LE(28)&16383];let i=2;while(i<b.length){const m=b[i+1],l=b.readUInt16BE(i+2);if(m>=0xc0&&m<=0xc3)return[b.readUInt16BE(i+7),b.readUInt16BE(i+5)];i+=2+l}return[1,1]};
 
 /* Weitere Interviews: lockerer Haufen wie auf der Startseite, die gelbe Kugel in der Mitte. Masse in Prozent der Breite. */
 function haufen(radien,flach,abstand,breit){let best=null;for(let s=0;s<60;s++){const h=versuch(radien,flach,abstand,s);
@@ -37,13 +43,13 @@ function versuch(radien,flach,abstand,saat){
 }
 const HANDY=haufen([17,18,13.5,15.5,12.5,17,13,15,12.5,16.5,13.5,14.5],1,1.8,98),BREIT=haufen([6.4,7.6,5,6.6,5.2,7.2,5.4,6.2,4.8,7,5.6,6.4],3,.8,94);
 // Jede Seite zeigt 4 sehr bekannte Gaeste und 7 aus der ganzen Liste, sodass jeder Gast mehrfach verlinkt ist
-function nachbarn(slug){const mit=GAESTE.filter(g=>(g.foto||texte[g.slug]?.foto)&&g.slug!==slug),k=Math.max(0,GAESTE.findIndex(g=>g.slug===slug)),aus=[];
+function nachbarn(slug){const mit=GAESTE.filter(g=>g.foto&&g.slug!==slug),k=Math.max(0,GAESTE.findIndex(g=>g.slug===slug)),aus=[];
   const dazu=g=>{if(!aus.includes(g))aus.push(g)};for(let i=0;i<8&&aus.length<4;i++)dazu(mit[(k+i*3)%8]);for(let i=0;i<mit.length&&aus.length<11;i++)dazu(mit[(k+1+i)%mit.length]);
   return aus.sort((a,b)=>(a.name.length*7+a.slug.charCodeAt(1))%11-(b.name.length*7+b.slug.charCodeAt(1))%11)}
 
 for(const [slug,t] of Object.entries(texte)){
   const g=GAESTE.find(g=>g.slug===slug);if(!g)throw Error('Nicht in gaeste.js: '+slug);
-  const yt=g.youtube&&g.youtube.match(/v=([\w-]{11})/)[1],sp=t.spotify||g.spotify,spId=sp&&sp.match(/episode\/(\w+)/)[1],foto=t.foto||g.foto;
+  const yt=g.youtube&&g.youtube.match(/v=([\w-]{11})/)[1],sp=t.spotify||g.spotify,spId=sp&&sp.match(/episode\/(\w+)/)[1],foto=g.foto&&(fs.existsSync(g.foto.replace('bilder/','bilder/gross/'))?g.foto.replace('bilder/','bilder/gross/'):g.foto);
   const muster=t.status!=='live',seite=URL_+'interview/'+t.datei+'.html',ab=t.start?sek(t.start):0,min=Math.round((t.dauer-ab)/60);
   for(const k of t.themen)if(!t.kapitel.some(([z])=>z===k.zeit))throw Error(`${t.datei}: Zu „${k.frage}“ gibt es kein Kapitel bei ${k.zeit}`);
   // Sprungmarke: Ohne JavaScript oeffnet sie YouTube oder Spotify an der richtigen Stelle
@@ -60,7 +66,7 @@ for(const [slug,t] of Object.entries(texte)){
   const knoepfe=[yt&&knopf('gelb',g.youtube,'YouTube','Auf YouTube ansehen'),sp&&knopf(yt?'':'gelb',sp+(ab?'?t='+ab:''),'Podcast','Auf Spotify anhören')].filter(Boolean).join('\n');
   const bild=(f,alt)=>{const [w,h]=bildmass(f);return `<img src="../${f}" alt="${e(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
   const kugel=(v,stil)=>{const eigen=Object.entries(texte).find(([s])=>s===v.slug),fremd=!eigen;
-    return `<li style="${stil}"><a href="${eigen?eigen[1].datei+'.html':e(interviewLink(v))}"${fremd?' target="_blank" rel="noopener"':''} aria-label="Interview mit ${e(v.name)}"><img src="../${v.foto||texte[v.slug].foto}" alt="" width="640" height="640" loading="lazy" decoding="async"><span style="--n:${Math.max(7,v.name.length)}">${e(v.name)}</span></a></li>`};
+    return `<li style="${stil}"><a href="${eigen?eigen[1].datei+'.html':e(interviewLink(v))}"${fremd?' target="_blank" rel="noopener"':''} aria-label="Interview mit ${e(v.name)}"><img src="../${v.foto}" alt="" width="512" height="512" loading="lazy" decoding="async"><span style="--n:${Math.max(7,v.name.length)}">${e(v.name)}</span></a></li>`};
   const gaeste=nachbarn(slug),[hy,wy]=[HANDY.hoch,BREIT.hoch];
   const stil=i=>[HANDY,BREIT].map((l,k)=>{const o=l.orte[i],p='hb'[k];return `--${p}x:${o.x};--${p}y:${o.y};--${p}d:${o.d}`}).join(';')+`;--i:${i}`;
   const alle=`<li style="${stil(0)}"><a class="alle" href="../interviews.html">${rillen(1.4,27,8)}<span>Alle<br>Interviews</span></a></li>`;
@@ -99,7 +105,7 @@ ${muster?'<meta name="robots" content="noindex">':'<meta name="robots" content="
 <article>
 <section class="buehne">
 <div class="vorn">
-<h1><span style="--n:${g.name.length<10?g.name.length:Math.max(...g.name.split(' ').map(w=>w.length))}">${e(g.name)}</span> <small>im Interview</small></h1>
+<h1><span style="--n:${namensmass(g.name)}">${e(g.name)}</span> <small>im Interview</small></h1>
 <p class="wann"><time datetime="${g.datum}">${tag(g.datum)}</time><span>${min} Minuten</span></p>
 <p class="kurz">${e(t.kurz)}</p>
 <div class="knoepfe">
@@ -147,7 +153,7 @@ ${[alle,...gaeste.map((g,i)=>kugel(g,stil(i+1)))].join('\n')}
 <nav class="kanaele" aria-label="Kanäle"><h2>Deutschrap Plus folgen</h2><div>${kanaele}</div></nav>
 </main>
 <footer><a href="../kontakt.html">Kontakt</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../bildnachweise.html">Bildnachweise</a></footer>
-<div class="leiste" inert>${foto?`<img src="../${foto}" alt="" width="640" height="640">`:''}<span>${e(g.name)}</span>${yt?knopf('gelb',g.youtube,'YouTube','Ansehen'):knopf('gelb',sp,'Podcast','Anhören')}</div>
+<div class="leiste" inert>${foto?`<img src="../${g.foto}" alt="" width="512" height="512" loading="lazy">`:''}<span>${e(g.name)}</span>${yt?knopf('gelb',g.youtube,'YouTube','Ansehen'):knopf('gelb',sp,'Podcast','Anhören')}</div>
 <script src="../js/hintergrund.js"></script>
 <script src="../js/nebel.js"></script>
 <script src="../js/interview.js"></script>

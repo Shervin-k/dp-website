@@ -1,58 +1,62 @@
 {
- "status": "muster",
+ "status": "live",
  "datei": "prinz-pi",
  "titel": "Prinz Pi Interview: „West-Berlin“, Kollegah und DIY-Videos",
- "beschreibung": "Prinz Pi im Interview bei Deutschrap Plus: das Album „West-Berlin“, Aufwachsen in Berlin, Features mit Samra, Capital Bra und Kollegah. Mit allen Kapiteln.",
- "kurz": "Prinz Pi spricht im Interview mit Deutschrap Plus über sein Album „West-Berlin“, seine Kindheit in der geteilten Stadt und die Features mit Samra, Capital Bra und Kollegah. Außerdem erzählt er, wie er mit DIY-Videos auf TikTok viral ging.",
+ "beschreibung": "Prinz Pi im Interview bei Deutschrap Plus: das Album „West-Berlin“, Kindheit in Berlin, Songs mit Samra, Capital Bra und Kollegah und seine DIY-Videos.",
+ "kurz": "Prinz Pi spricht im Interview mit Deutschrap Plus über sein Album „West-Berlin“, seine Kindheit in der geteilten Stadt und die Songs mit Samra, Capital Bra und Kollegah. Außerdem erzählt er, wie seine DIY-Videos auf TikTok ihm ein ganz neues Publikum gebracht haben.",
  "dauer": 4261,
- "spotify": "https://open.spotify.com/episode/68z1UWPPbeBZewL92n6jH5",
- "apple": "https://podcasts.apple.com/us/podcast/id1511606551?i=1000708973409",
  "vorschaubild": "bilder/interview/prinz-pi-video.jpg",
  "themen": [
   {
    "zeit": "2:56",
    "frage": "Warum geht Prinz Pi mit DIY-Videos viral?",
-   "text": "Auf TikTok kennen viele Prinz Pi nicht nur als Rapper, sondern auch als Handwerker: Mit seinen DIY-Videos ist er dort viral gegangen. Im Interview erzählt er, was hinter den Videos steckt.",
-   "teaser": "Was hinter den DIY-Videos steckt"
+   "text": "Prinz Pi erzählt, dass ihn auf dem Recyclinghof jemand erkannt habe, und zwar nicht wegen seiner Musik, sondern wegen eines selbst gebauten Regals. Beim Handwerken entstehe schnell ein Gespräch auf Augenhöhe, etwa über Akkuschrauber. Bei der Musik sei er dagegen der, der etwas macht, und die anderen hören zu.",
+   "teaser": "Auf dem Recyclinghof wegen eines Regals erkannt"
   },
   {
    "zeit": "10:14",
-   "frage": "Worum geht es auf dem Album „West-Berlin“?",
-   "text": "„West-Berlin“ ist der Anlass für das Gespräch. Prinz Pi erklärt die besondere Vinyl-Methode hinter der Platte und die Bedeutung des Songs „Viktoria Park“, auf dem Dag von SDP zu hören ist. Auch „030“ ist Thema: Das Video dazu entstand im Olympiastadion.",
-   "teaser": "Was die Schallplatte so besonders macht",
-   "bild": "bilder/interview/prinz-pi-1.jpg",
-   "alt": "Prinz Pi lachend im Videointerview mit Deutschrap Plus"
+   "frage": "Was ist das Besondere an der Vinyl von „West-Berlin“?",
+   "text": "Für die Schallplatte zu „West-Berlin“ hat Prinz Pi ein seltenes Verfahren gewählt: Direct Metal Mastering. Damit soll eine Platte so wenig rauschen wie eine CD. Nach seiner Aussage beherrschen das weltweit nur noch sieben Leute. Auch wegen der Produktion habe sich das Album mehrfach verschoben, als Erscheinungstag nennt er den 16. Mai 2025.",
+   "teaser": "Warum diese Platte kaum rauschen soll",
+   "bild": "bilder/interview/prinz-pi-1.webp",
+   "alt": "Prinz Pi im Videointerview mit Deutschrap Plus"
+  },
+  {
+   "zeit": "14:20",
+   "frage": "Worum geht es im Song „Viktoria Park“?",
+   "text": "„Viktoria Park“ ist der Frau von Prinz Pi gewidmet. Die beiden haben lange direkt am Viktoriapark in Kreuzberg gewohnt. Für das Feature suchte er jemanden, der singt und wirklich aus Berlin kommt. Dag von SDP nennt er einen der waschechtesten West-Berliner. Dessen Bandkollegen Vincent kennt er seit rund 20 Jahren.",
+   "teaser": "Eine Liebesgeschichte am Kreuzberger Viktoriapark"
   },
   {
    "zeit": "21:40",
    "frage": "Wie war es, in West-Berlin aufzuwachsen?",
-   "text": "Prinz Pi beschreibt das Lebensgefühl im Westteil der Stadt und wie er den Mauerfall erlebt hat. Danach geht es um die frühen Jahre von Berliner Rap: um Bezirke, Feindschaften und das Label Royal Bunker.",
-   "teaser": "Welche Rolle der eigene Bezirk damals spielte"
+   "text": "Prinz Pi ist in Zehlendorf groß geworden, wo viele amerikanische Soldaten stationiert waren. Er erzählt von Panzern auf der Straße, Paraden, Barbecues und Geisterbahnen an Halloween. Auch an den Mauerfall erinnert er sich: Alle saßen vor einem kleinen Fernseher, danach traf die Familie Verwandte aus dem Osten wieder.",
+   "teaser": "Panzer an der Ampel, Halloween im Keller"
   },
   {
    "zeit": "39:00",
    "frage": "Wie kam es zu den Songs mit Samra und Capital Bra?",
-   "text": "Prinz Pi hat mit Künstlern aus ganz verschiedenen Generationen gearbeitet. Er spricht über die Tracks mit Samra, die Zusammenarbeit mit Capital Bra und den Song „1995“, der ihn mit Sierra Kidd verbindet.",
-   "teaser": "Wie der Kontakt zu Capital Bra entstand",
-   "bild": "bilder/interview/prinz-pi-3.jpg",
-   "alt": "Prinz Pi mit Cap und Brille im Gespräch mit Deutschrap Plus"
+   "text": "Samra nennt Prinz Pi einen technisch sauberen und stilvollen Rapper, die beiden hatten gemeinsame Freunde. Capital Bra lernte er schon vor dessen Durchbruch kennen, damals habe wohl dessen Manager angefragt. Er beschreibt ihn als Musiker mit Leib und Seele, bei dem man auf die Studioschlüssel aufpassen musste, weil er sonst plötzlich drin war.",
+   "teaser": "Warum man auf die Studioschlüssel aufpassen musste",
+   "bild": "bilder/interview/prinz-pi-2.webp",
+   "alt": "Prinz Pi im Gespräch mit Deutschrap Plus"
   },
   {
    "zeit": "55:14",
    "frage": "Kommt ein zweiter Teil von „Dschungelabenteuer“ mit Kollegah?",
-   "text": "„Dschungelabenteuer“ gehört zu den Songs, nach denen Fans immer wieder fragen. Im Interview geht es um die Zusammenarbeit mit Kollegah und darum, ob eine Fortsetzung denkbar ist.",
-   "teaser": "Die Antwort auf die Frage nach Teil zwei"
+   "text": "Prinz Pi erzählt, der Song sei im Hin und Her entstanden: Er fing an, Kollegah schickte etwas zurück, bis der Text fertig war. Die beiden kennen sich seit 2007, er habe aber schon lange nichts mehr von ihm gehört. Über ein zweites Abenteuer habe man irgendwann mal nachgedacht, das sei aber auch schon lange her.",
+   "teaser": "Wie der Song im Hin und Her entstand"
   },
   {
    "zeit": "1:02:10",
-   "frage": "Was steckt hinter den Zeilen von „Laura“?",
-   "text": "Einzelne Zeilen aus „Laura“ werden bis heute gedeutet. Prinz Pi geht im Gespräch auf mehrere Interpretationen ein und erzählt, zu welchem Song er am häufigsten Rückmeldungen bekommt.",
-   "teaser": "Welche Deutung stimmt und welche nicht"
+   "frage": "Was sagt Prinz Pi zu den Interpretationen von „Laura“?",
+   "text": "Deutungen seiner Texte liest Prinz Pi nicht mehr. Sie seien gut gemeint, lägen aber oft weit weg von dem, was er sagen wollte. An „Laura“ habe er lange geschrieben. Viele Songs sammle er über Jahre als Fragmente in seinen Notizen, bis irgendwann der Moment da ist, sie fertig zu machen.",
+   "teaser": "Warum er Deutungen seiner Texte meidet"
   }
  ],
  "zitat": {
-  "text": "Kollegah ist vielleicht der Einzige, mit dem du das so machen kannst",
-  "nach": 5
+  "text": "Für mich sind die Videos ein genauso wichtiger Teil von der Kunst wie die Musik auch.",
+  "nach": 3
  },
  "kapitel": [
   [
@@ -81,7 +85,7 @@
   ],
   [
    "34:45",
-   "Musik als Prinz Porno?"
+   "Kommt nochmal Musik als Prinz Porno?"
   ],
   [
    "39:00",
@@ -128,7 +132,7 @@
    "Meinung zum Megalodon-Remix"
   ]
  ],
- "ueber": "Prinz Pi heißt bürgerlich Friedrich Kautz und kommt aus Berlin. Seine ersten Veröffentlichungen erschienen unter dem Namen Prinz Porno. Zu seinen bekanntesten Alben gehören „Rebell ohne Grund“, „Kompass ohne Norden“ und „Im Westen nix Neues“.",
+ "ueber": "Prinz Pi heißt bürgerlich Friedrich Kautz und wurde 1979 in West-Berlin geboren. Bekannt wurde er in der Berliner Rapszene unter dem Namen Prinz Porno, von 2002 bis 2004 war er beim Label Royal Bunker. Zu seinen Alben gehören „Rebell ohne Grund“, „Kompass ohne Norden“ und „ADHS“.",
  "punkte": [
   "Das Album „West-Berlin“ und seine besondere Schallplatte",
   "Kindheit in West-Berlin und der Mauerfall",
