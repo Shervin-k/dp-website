@@ -47,9 +47,7 @@ const GAESTE = [
   {name: 'Mosenu', slug: 'mosenu', foto: 'bilder/mosenu.webp', youtube: 'https://www.youtube.com/watch?v=BQVAixUhGZU', spotify: 'https://open.spotify.com/episode/37ZSXCPXxWyG2QzyGg5wVN', datum: '2023-11-15', seite: 'interview/mosenu.html', gross: false},
   {name: 'Orkan Çe', slug: 'orkance', foto: 'bilder/orkan-ce.webp', youtube: 'https://www.youtube.com/watch?v=nLmst0URGAA', spotify: 'https://open.spotify.com/episode/0qvLsEKBXOHqmUDlovqb8I', datum: '2022-08-08', seite: 'interview/orkan-ce.html', gross: false},
   {name: 'Jan Rode', slug: 'janrode', foto: 'bilder/jan-rode.webp', youtube: 'https://www.youtube.com/watch?v=pZ_kex1q8B0', spotify: 'https://open.spotify.com/episode/2fl7aajFuKEYLbJlsFKqNS', datum: '2023-08-17', seite: 'interview/jan-rode.html', gross: false},
-  {name: 'Falk Schacht', slug: 'falkschacht', foto: 'bilder/falk-schacht.webp', youtube: '', spotify: 'https://open.spotify.com/episode/6q56wIAal8pw3kndsoMJ4M', datum: '2022-11-21', seite: 'interview/falk-schacht.html', gross: false},
   {name: 'Patrick Thiede', slug: 'patrickthiede', foto: 'bilder/patrick-thiede.webp', youtube: 'https://www.youtube.com/watch?v=lkVgmUx36q4', spotify: 'https://open.spotify.com/episode/1xGtuWEypQEVDhkCxUNdRK', datum: '2022-12-19', seite: 'interview/patrick-thiede.html', gross: false},
-  {name: 'Phillip Böndel', slug: 'phillipboendel', foto: 'bilder/phillip-boendel.webp', youtube: '', spotify: 'https://open.spotify.com/episode/0EehUlFc323pFgTWudwcT0', datum: '2023-05-08', gross: false},
   {name: 'Pascal Kerouche', slug: 'pascalkerouche', foto: 'bilder/pascal-kerouche.webp', youtube: 'https://www.youtube.com/watch?v=bNTz5ivRwDE', spotify: 'https://open.spotify.com/episode/7rbVlXTvkfveDcBkYrplU4', datum: '2023-05-17', seite: 'interview/pascal-kerouche.html', gross: false},
 ];
 
