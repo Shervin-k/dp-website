@@ -73,3 +73,17 @@ header,.kopf,main+footer{transition:opacity .35s,translate .5s cubic-bezier(.2,.
 footer{display:flex;justify-content:center;gap:clamp(10px,3.6vw,20px);font-size:13px;font-weight:500;color:#aeb8e6}
 footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#ff0}
 @media(prefers-reduced-motion:reduce){header,.kopf,main+footer,#wabe a::after{transition:none}}
+
+/* Feste Gaesteliste fuer Besucher ohne JavaScript, sonst unsichtbar */
+.js .ohnejs{display:none}
+html:not(.js) #filter{display:none}
+.ohnejs{width:min(1200px,100% - 40px);margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.ohnejs li a{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 18px 8px 8px;border:1px solid #8f9dff40;border-radius:40px;background:#070b24b3;font-weight:650;line-height:1.25}
+.ohnejs li a:hover{background:#ff0;color:#000}
+.ohnejs li img{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover}
+.ohnejs li a{height:100%;display:grid;grid-template-columns:48px 1fr;gap:2px 14px;align-content:center}.ohnejs li img{grid-row:span 2}
+.ohnejs time{font-size:13px;font-weight:500;opacity:.75}
+/* Fehlerseite */
+.fehlt h1{margin-bottom:12px;font-size:clamp(min(32px,9vw),6vw,68px);text-wrap:balance}
+.fehlt main>p{margin:0;font-size:18px;color:#dfe2ff}
+.fehlt .weiter{padding:clamp(24px,5vh,48px) 0 clamp(24px,5vh,48px)}

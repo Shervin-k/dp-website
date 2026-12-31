@@ -1,6 +1,8 @@
 // Interview-Uebersicht als Wabe. Alle Gaeste sind gleich gross, Groesse entsteht nur durch die Lupe
 // (Maus am Computer, Bildschirmmitte beim Scrollen am Handy). Daten kommen aus gaeste.js.
 {
+// Die feste Gaesteliste im HTML ist fuer Suchmaschinen und Besucher ohne JavaScript, hier uebernehmen die Kugeln
+document.querySelector('.ohnejs').remove();
 const wabe=document.getElementById('wabe'),suche=document.getElementById('suche'),leer=document.getElementById('leer'),kopf=document.querySelector('header');
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)'),maus=matchMedia('(hover:hover) and (pointer:fine)');
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};

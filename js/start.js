@@ -1,4 +1,6 @@
 {
+// Die feste Gaesteliste im HTML ist fuer Suchmaschinen und Besucher ohne JavaScript, hier uebernehmen die Kugeln
+document.querySelectorAll('.ohnejs').forEach(x=>x.remove());
 /* ---------- Inhalt ---------- */
 // Die Gaeste stehen in gaeste.js
 const guests=GAESTE.map(g=>({...g,url:interviewLink(g)}));

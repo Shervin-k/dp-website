@@ -1,4 +1,5 @@
-// Baut aus texte/*.json und gaeste.js die fertigen Interview-Seiten in interview/. Aufruf: node bauen.js
+// Baut aus texte/*.json und gaeste.js die fertigen Interview-Seiten in interview/, die Gaesteliste in index.html und interviews.html,
+// die Fehlerseite 404.html und sitemap.xml. Aufruf: node bauen.js (version.sh macht das automatisch)
 // Der ganze Text steht fest im HTML, damit Google und KI-Suchen ihn ohne JavaScript lesen koennen.
 const fs=require('fs'),path=require('path');process.chdir(__dirname);
 const {GAESTE,interviewLink}=new Function(fs.readFileSync('gaeste.js','utf8')+';return{GAESTE,interviewLink}')();
@@ -47,6 +48,18 @@ function nachbarn(slug){const mit=GAESTE.filter(g=>g.foto&&g.slug!==slug),k=Math
   const dazu=g=>{if(!aus.includes(g))aus.push(g)};for(let i=0;i<8&&aus.length<4;i++)dazu(mit[(k+i*3)%8]);for(let i=0;i<mit.length&&aus.length<11;i++)dazu(mit[(k+1+i)%mit.length]);
   return aus.sort((a,b)=>(a.name.length*7+a.slug.charCodeAt(1))%11-(b.name.length*7+b.slug.charCodeAt(1))%11)}
 
+// Eine Kugel im Haufen. pfad fuehrt von der jeweiligen Seite zum Hauptordner
+const stil=i=>[HANDY,BREIT].map((l,k)=>{const o=l.orte[i],p='hb'[k];return `--${p}x:${o.x};--${p}y:${o.y};--${p}d:${o.d}`}).join(';')+`;--i:${i}`;
+const kugel=(v,i,pfad)=>{const eigen=texte[v.slug];
+  return `<li style="${stil(i)}"><a href="${eigen?(pfad==='../'?'':pfad+'interview/')+eigen.datei+'.html':e(interviewLink(v))}"${eigen?'':' target="_blank" rel="noopener"'} aria-label="${e(v.label||'Interview mit '+v.name)}"><img src="${pfad+v.foto}" alt="" width="512" height="512" loading="lazy" decoding="sync"><span style="--n:${Math.max(7,v.name.length)}">${e(v.name)}</span></a></li>`};
+const haufenListe=(gaeste,pfad)=>`<ul style="--hh:${HANDY.hoch};--bh:${BREIT.hoch}">
+${[`<li style="${stil(0)}"><a class="alle" href="${pfad}interviews.html">${rillen(1.4,27,8)}<span>Alle<br>Interviews</span></a></li>`,...gaeste.map((g,i)=>kugel(g,i+1,pfad))].join('\n')}
+</ul>`;
+// Angaben zur Marke fuer Suchmaschinen, auf allen Seiten gleich
+const org={'@type':'Organization','@id':URL_+'#organisation',name:'Deutschrap Plus',url:URL_,logo:{'@type':'ImageObject',url:URL_+'android-chrome-512x512.png',width:512,height:512},sameAs:[...kanaele.matchAll(/href="([^"]+)"/g)].map(m=>m[1])};
+const podcast={'@type':'PodcastSeries','@id':URL_+'#podcast',name:'Deutschrap Plus',url:org.sameAs.find(u=>u.includes('spotify')),inLanguage:'de',publisher:{'@id':org['@id']}};
+const ld=graph=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>`;
+
 for(const [slug,t] of Object.entries(texte)){
   const g=GAESTE.find(g=>g.slug===slug);if(!g)throw Error('Nicht in gaeste.js: '+slug);
   const yt=g.youtube&&g.youtube.match(/v=([\w-]{11})/)[1],sp=t.spotify||g.spotify,spId=sp&&sp.match(/episode\/(\w+)/)[1],foto=g.foto&&(fs.existsSync(g.foto.replace('bilder/','bilder/gross/'))?g.foto.replace('bilder/','bilder/gross/'):g.foto);
@@ -55,21 +68,15 @@ for(const [slug,t] of Object.entries(texte)){
   // Sprungmarke: Ohne JavaScript oeffnet sie YouTube oder Spotify an der richtigen Stelle
   const sprung=z=>yt?`${g.youtube}&amp;t=${sek(z)}s`:`${sp}?t=${sek(z)}`;
   const zeit=z=>`<a class="zeit" target="_blank" rel="noopener" data-t="${sek(z)}" href="${sprung(z)}"`;
-  const org={'@type':'Organization','@id':URL_+'#organisation',name:'Deutschrap Plus',url:URL_,sameAs:[...kanaele.matchAll(/href="([^"]+)"/g)].map(m=>m[1])};
   const kap=t.kapitel.map(([z,n],i)=>({'@type':'Clip',name:n,startOffset:sek(z),endOffset:t.kapitel[i+1]?sek(t.kapitel[i+1][0]):t.dauer,url:`${seite}?t=${sek(z)}`}));
   const gemeinsam={'@id':seite+'#interview',name:t.titel,description:t.beschreibung,inLanguage:'de',about:{'@type':t.typ||'Person',name:g.name},publisher:{'@id':org['@id']}};
-  const daten={'@context':'https://schema.org','@graph':[org,
+  const daten=ld([org,
     {'@type':'BreadcrumbList',itemListElement:[['Deutschrap Plus',URL_],['Alle Interviews',URL_+'interviews.html'],[g.name,seite]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))},
     yt?{'@type':'VideoObject',...gemeinsam,thumbnailUrl:[URL_+t.vorschaubild],uploadDate:g.datum+'T12:00:00+01:00',duration:iso(t.dauer),embedUrl:'https://www.youtube-nocookie.com/embed/'+yt,hasPart:kap}
-      :{'@type':'PodcastEpisode',...gemeinsam,image:URL_+t.vorschaubild,datePublished:g.datum,timeRequired:iso(t.dauer),url:sp,partOfSeries:{'@type':'PodcastSeries',name:'Deutschrap Plus',url:org.sameAs[1]}}]};
+      :{'@type':'PodcastEpisode',...gemeinsam,image:URL_+t.vorschaubild,datePublished:g.datum,timeRequired:iso(t.dauer),url:sp,partOfSeries:podcast}]);
   const knopf=(klasse,href,name,text)=>`<a class="knopf ${klasse}" target="_blank" rel="noopener" href="${e(href)}">${symbol(name)}<span>${text}</span></a>`;
   const knoepfe=[yt&&knopf('gelb',g.youtube,'YouTube','Auf YouTube ansehen'),sp&&knopf(yt?'':'gelb',sp+(ab?'?t='+ab:''),'Podcast','Auf Spotify anhören')].filter(Boolean).join('\n');
   const bild=(f,alt)=>{const [w,h]=bildmass(f);return `<img src="../${f}" alt="${e(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`};
-  const kugel=(v,stil)=>{const eigen=Object.entries(texte).find(([s])=>s===v.slug),fremd=!eigen;
-    return `<li style="${stil}"><a href="${eigen?eigen[1].datei+'.html':e(interviewLink(v))}"${fremd?' target="_blank" rel="noopener"':''} aria-label="${e(v.label||'Interview mit '+v.name)}"><img src="../${v.foto}" alt="" width="512" height="512" loading="lazy" decoding="sync"><span style="--n:${Math.max(7,v.name.length)}">${e(v.name)}</span></a></li>`};
-  const gaeste=nachbarn(slug),[hy,wy]=[HANDY.hoch,BREIT.hoch];
-  const stil=i=>[HANDY,BREIT].map((l,k)=>{const o=l.orte[i],p='hb'[k];return `--${p}x:${o.x};--${p}y:${o.y};--${p}d:${o.d}`}).join(';')+`;--i:${i}`;
-  const alle=`<li style="${stil(0)}"><a class="alle" href="../interviews.html">${rillen(1.4,27,8)}<span>Alle<br>Interviews</span></a></li>`;
   fs.writeFileSync(`interview/${t.datei}.html`,`<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -82,10 +89,14 @@ ${muster?'<meta name="robots" content="noindex">':'<meta name="robots" content="
 <link rel="canonical" href="${seite}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Deutschrap Plus">
+<meta property="og:locale" content="de_DE">
 <meta property="og:title" content="${e(t.titel)}">
 <meta property="og:description" content="${e(t.beschreibung)}">
 <meta property="og:url" content="${seite}">
 <meta property="og:image" content="${URL_+t.vorschaubild}">
+<meta property="og:image:width" content="${bildmass(t.vorschaubild)[0]}">
+<meta property="og:image:height" content="${bildmass(t.vorschaubild)[1]}">
+<meta property="og:image:alt" content="${e(t.titel)}">
 <meta name="twitter:card" content="${yt?'summary_large_image':'summary'}">
 <link rel="icon" href="../favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2">
@@ -96,7 +107,7 @@ ${muster?'<meta name="robots" content="noindex">':'<meta name="robots" content="
 <link rel="stylesheet" href="../css/schrift.css">
 <link rel="stylesheet" href="../css/seiten.css">
 <link rel="stylesheet" href="../css/interview.css">
-<script type="application/ld+json">${JSON.stringify(daten).replace(/</g,'\\u003c')}</script>
+${daten}
 </head>
 <body class="interview" data-gast="${slug}">
 <canvas id="nebel" aria-hidden="true"></canvas>
@@ -146,9 +157,7 @@ ${t.punkte.map(p=>`<li>${e(p)}</li>`).join('\n')}
 </article>
 <section class="weiter">
 <h2>Weitere Interviews</h2>
-<ul style="--hh:${hy};--bh:${wy}">
-${[alle,...gaeste.map((g,i)=>kugel(g,stil(i+1)))].join('\n')}
-</ul>
+${haufenListe(nachbarn(slug),'../')}
 </section>
 <nav class="kanaele" aria-label="Kanäle"><h2>Deutschrap Plus folgen</h2><div>${kanaele}</div></nav>
 </main>
@@ -162,3 +171,68 @@ ${[alle,...gaeste.map((g,i)=>kugel(g,stil(i+1)))].join('\n')}
 `);
   console.log('interview/'+t.datei+'.html'+(muster?'  (Muster, fuer Google gesperrt)':''));
 }
+
+/* ---------- Gaesteliste fest im Code von Startseite und Uebersicht ---------- */
+// Mit JavaScript ersetzen start.js und interviews.js sie durch die Kugeln, ohne JavaScript bleibt sie stehen
+const live=GAESTE.filter(g=>texte[g.slug]?.status==='live'),adresse=g=>URL_+'interview/'+texte[g.slug].datei+'.html';
+const einsetzen=(datei,teile)=>{let s=fs.readFileSync(datei,'utf8');for(const [marke,inhalt] of Object.entries(teile)){const m=new RegExp(`(<!-- ${marke} -->)[\\s\\S]*?(<!-- /${marke} -->)`);if(!m.test(s))throw Error(`${datei}: Marke ${marke} fehlt`);s=s.replace(m,(_,a,b)=>a+'\n'+inhalt+'\n'+b)}fs.writeFileSync(datei,s)};
+const eintrag=(g,text)=>`<li><a href="${e(interviewLink(g))}"><img src="${g.foto}" alt="" width="512" height="512" loading="lazy">${text}</a></li>`;
+einsetzen('index.html',{
+  daten:ld([org,{'@type':'WebSite','@id':URL_+'#website',name:'Deutschrap Plus',alternateName:'deutschrap-plus.de',url:URL_,inLanguage:'de',publisher:{'@id':org['@id']}},podcast]),
+  gaeste:`<ul class="ohnejs">\n<li><a class="alle" href="interviews.html">Alle Interviews</a></li>\n${GAESTE.slice(0,24).map(g=>eintrag(g,`<span>${e(g.label||'Interview mit '+g.name)}</span>`)).join('\n')}\n</ul>`});
+einsetzen('interviews.html',{
+  daten:ld([org,{'@type':'CollectionPage','@id':URL_+'interviews.html',url:URL_+'interviews.html',name:'Alle Interviews',inLanguage:'de',publisher:{'@id':org['@id']},
+    mainEntity:{'@type':'ItemList',itemListElement:live.map((g,i)=>({'@type':'ListItem',position:i+1,name:texte[g.slug].titel,url:adresse(g)}))}},
+    {'@type':'BreadcrumbList',itemListElement:[['Deutschrap Plus',URL_],['Alle Interviews',URL_+'interviews.html']].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]),
+  gaeste:`<ul class="ohnejs">\n${GAESTE.map(g=>eintrag(g,`<span>${e(texte[g.slug]?.titel||g.label||'Interview mit '+g.name)}</span><time datetime="${g.datum}">${tag(g.datum)}</time>`)).join('\n')}\n</ul>`});
+
+/* ---------- Fehlerseite ---------- */
+// GitHub zeigt sie unter jeder falschen Adresse, deshalb beginnen hier alle Pfade mit /
+fs.writeFileSync('404.html',`<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Seite nicht gefunden | Deutschrap Plus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03040f">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/schrift/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/schrift.css">
+<link rel="stylesheet" href="/css/seiten.css">
+<link rel="stylesheet" href="/css/interview.css">
+</head>
+<body class="fehlt">
+<canvas id="nebel" aria-hidden="true"></canvas>
+<header><a href="/" aria-label="Deutschrap Plus, zur Startseite"><img src="/bilder/logo.svg" alt="" width="564" height="119"></a></header>
+<main>
+<h1>Diese Seite gibt es nicht</h1>
+<p>Vielleicht findest du hier, was du suchst.</p>
+<nav class="weiter" aria-label="Interviews">
+${haufenListe(nachbarn(''),'/')}
+</nav>
+</main>
+<footer><a href="/kontakt.html">Kontakt</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/bildnachweise.html">Bildnachweise</a></footer>
+<script src="/js/hintergrund.js"></script>
+<script src="/js/nebel.js"></script>
+</body>
+</html>
+`);
+
+/* ---------- Sitemap ---------- */
+// Datum = letzte Aenderung am Inhalt laut Git, noch nicht gespeicherte Aenderungen zaehlen als heute
+const git=(...a)=>require('child_process').execFileSync('git',a,{encoding:'utf8'}),stand={};let tagX='';
+for(const z of git('log','--format=@%cs','--name-only','--','texte','gaeste.js').split('\n')){if(z[0]==='@')tagX=z.slice(1);else if(z)stand[z]??=tagX}
+for(const z of git('status','--porcelain','--','texte','gaeste.js').split('\n'))if(z)stand[z.slice(3)]=new Date().toLocaleDateString('sv-SE');
+const neuste=Object.values(stand).sort().pop();
+const seiten=[[URL_,neuste],[URL_+'interviews.html',neuste],...live.map(g=>[adresse(g),stand[`texte/${g.slug}.json`]]),[URL_+'kontakt.html']];
+fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${seiten.map(([u,d])=>`<url><loc>${u}</loc>${d?`<lastmod>${d}</lastmod>`:''}</url>`).join('\n')}
+</urlset>
+`);
+console.log(`sitemap.xml mit ${seiten.length} Seiten, 404.html, Gaesteliste in index.html und interviews.html`);

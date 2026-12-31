@@ -48,3 +48,16 @@ footer a{display:flex;align-items:center;min-height:44px}footer a:hover{color:#f
 .einfach #hits a:hover,.einfach #hits a:focus-visible{box-shadow:inset 0 0 0 3px #ff0}
 .einfach footer{position:static;flex:none}
 @media(prefers-reduced-motion:reduce){.ui{transition:none}}
+
+/* Feste Liste fuer Besucher ohne JavaScript, sonst unsichtbar */
+.js .ohnejs{display:none}
+html:not(.js) body{overflow:auto}
+html:not(.js) main{position:static;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:100%;padding:28px 16px 0;touch-action:auto;user-select:auto;-webkit-user-select:auto;background:radial-gradient(70% 45% at 90% 45%,#2a1f8a88,transparent 70%),#03040f}
+html:not(.js) .ui{opacity:1;pointer-events:auto}html:not(.js) main canvas{display:none}
+html:not(.js) nav{position:static;transform:none;width:min(100%,560px)}html:not(.js) footer{position:static;margin-top:auto}
+img.ohnejs{width:min(86vw,560px);height:auto}
+ul.ohnejs{width:min(100%,1000px);margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.ohnejs li a{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 18px 8px 8px;border:1px solid #8f9dff40;border-radius:40px;background:#070b24b3;font-weight:650;line-height:1.25}
+.ohnejs li a:hover{background:#ff0;color:#000}
+.ohnejs li img{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover}
+.ohnejs li .alle{justify-content:center;background:#ff0;color:#000}
